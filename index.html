@@ -1,58 +1,758 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#081217">
-<meta name="description" content="Portfólio profissional de Marcos Filipi — Tecnologia, Análise de Dados e Inteligência Artificial.">
-<title>Marcos Filipi | Tecnologia, Dados & IA</title>
-<style>
-:root{--bg:#071116;--panel:#0d1b22;--panel2:#10232b;--line:rgba(164,226,222,.14);--text:#edf7f6;--muted:#a4b8bb;--accent:#43e0c1;--accent2:#63a8ff;--max:1120px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(39,159,146,.18),transparent 34%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(7,17,22,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:850;letter-spacing:.08em}.brand span{color:var(--accent)}nav{display:flex;gap:24px;color:var(--muted);font-size:.92rem}nav a:hover,.textlink:hover{color:var(--accent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;border:1px solid var(--line);font-weight:700;transition:.2s;cursor:pointer}.btn.primary{background:var(--accent);color:#06201e;border-color:var(--accent)}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(67,224,193,.12)}
-.hero{padding:100px 0 84px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:55px;min-height:590px}.eyebrow{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.2em;font-weight:800}.hero h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1.02;letter-spacing:-.055em;margin:18px 0 22px}.hero h1 em{font-style:normal;color:var(--accent)}.lead{color:var(--muted);font-size:1.13rem;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.status{display:inline-flex;align-items:center;gap:9px;color:#b8d2d0;font-size:.86rem;margin-top:28px}.dot{width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 14px var(--accent)}
-.visual{position:relative;min-height:360px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(22,54,62,.9),rgba(8,22,29,.95));overflow:hidden;display:grid;place-items:center}.visual:before,.visual:after{content:"";position:absolute;border:1px solid rgba(67,224,193,.22);border-radius:50%;width:290px;height:290px}.visual:after{width:210px;height:210px}.orb{width:145px;height:145px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b4fff1,#43e0c1 35%,#087e79 72%,#073b42);box-shadow:0 0 80px rgba(67,224,193,.28);z-index:1}.float{position:absolute;padding:10px 13px;background:rgba(7,17,22,.82);border:1px solid var(--line);border-radius:10px;color:#dff8f3;font-size:.82rem;z-index:2}.f1{top:17%;left:8%}.f2{right:7%;top:28%}.f3{bottom:17%;left:14%}.f4{bottom:12%;right:9%}
-section{padding:76px 0;border-top:1px solid var(--line)}.section-head{max-width:700px;margin-bottom:32px}.kicker{color:var(--accent);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.section-head h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;line-height:1.1;margin:10px 0}.section-head p,.muted{color:var(--muted)}
-.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}.card{background:linear-gradient(145deg,rgba(16,35,43,.92),rgba(10,25,32,.94));border:1px solid var(--line);border-radius:18px;padding:25px}.card p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:18px;border-radius:14px;background:rgba(67,224,193,.06);border:1px solid var(--line)}.stat strong{display:block;color:var(--accent);font-size:1.35rem}.stat span{font-size:.82rem;color:var(--muted)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.skill h3,.project h3,.timeline h3{margin:0 0 9px}.skill p,.project p{color:var(--muted);font-size:.94rem;margin:0}.icon{font-size:1.35rem;margin-bottom:14px;display:block}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tag{font-size:.78rem;color:#c8e4df;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025)}
-.project{display:flex;flex-direction:column;min-height:235px}.project .tag{align-self:flex-start}.project .note{font-size:.8rem;color:#83a5a5;margin-top:auto;padding-top:18px}
-.timeline{display:grid;grid-template-columns:160px 1fr;gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}.timeline:last-child{border:0}.date{color:var(--accent);font-size:.88rem;font-weight:700}.timeline p{color:var(--muted);margin:0}.education{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.contact{background:linear-gradient(120deg,rgba(67,224,193,.1),rgba(99,168,255,.06));border:1px solid var(--line);border-radius:22px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:25px}.contact h2{font-size:2rem;line-height:1.15;margin:8px 0}.contact p{color:var(--muted);margin:0}
-footer{padding:30px 0;color:#81999b;font-size:.85rem}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.mobile-menu{display:none}
-@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding:72px 0 55px;gap:35px}.visual{min-height:300px}.about-grid,.grid3,.education{grid-template-columns:1fr}.timeline{grid-template-columns:1fr;gap:5px}.contact{align-items:flex-start;flex-direction:column}}
-@media(max-width:480px){.wrap{width:min(100% - 28px,var(--max))}.nav{height:65px}.hero h1{font-size:2.75rem}.card{padding:20px}.contact{padding:24px}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#071116" />
+  <meta name="description" content="Portfólio profissional de Marcos Filipi — Desenvolvimento Full-Stack (TypeScript, React, Node.js), Engenharia e Análise de Dados (Python, SQL, Power BI) e Automação com IA." />
+  <meta property="og:title" content="Marcos Filipi | Full-Stack, Dados & IA" />
+  <meta property="og:description" content="Projetos reais em React, TypeScript, Node.js, Python, SQL e Power BI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://marcos-d2.github.io/myportfolio/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071116'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2343e0c1' font-family='system-ui,sans-serif' font-size='28' font-weight='800'%3EMF%3C/text%3E%3C/svg%3E" />
+  <title>Marcos Filipi | Full-Stack, Dados &amp; IA</title>
+  <style>
+    :root {
+      --bg: #071116;
+      --panel: #0d1b22;
+      --panel2: #11242d;
+      --line: rgba(164, 226, 222, 0.14);
+      --line-hover: rgba(67, 224, 193, 0.42);
+      --text: #edf7f6;
+      --muted: #9eb5b8;
+      --accent: #43e0c1;
+      --accent2: #63a8ff;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% -8%, rgba(39, 159, 146, 0.20), transparent 36%),
+        radial-gradient(ellipse at 12% 38%, rgba(99, 168, 255, 0.08), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 17, 22, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 850; letter-spacing: 0.08em; font-size: 1rem; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 24px; color: var(--muted); font-size: 0.92rem; }
+    nav a { transition: color 0.2s; }
+    nav a:hover { color: var(--accent); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 20px 22px;
+      border-top: 1px solid var(--line);
+      background: rgba(7, 17, 22, 0.97);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { color: var(--muted); font-weight: 600; padding: 6px 0; }
+    .mobile-drawer a:hover { color: var(--accent); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #05201d;
+      border-color: var(--accent);
+    }
+    .btn.sm { padding: 8px 13px; font-size: 0.84rem; border-radius: 8px; }
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-hover);
+      box-shadow: 0 10px 28px rgba(67, 224, 193, 0.14);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 84px;
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      align-items: center;
+      gap: 52px;
+      min-height: 580px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 800;
+    }
+    .hero h1 {
+      font-size: clamp(2.7rem, 5.8vw, 5rem);
+      line-height: 1.03;
+      letter-spacing: -0.05em;
+      margin: 16px 0 20px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 630px; margin: 0; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #b8d2d0;
+      font-size: 0.86rem;
+      margin-top: 26px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 14px var(--accent);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .visual {
+      position: relative;
+      min-height: 360px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(22, 54, 62, 0.9), rgba(8, 22, 29, 0.96));
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .visual:before, .visual:after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(67, 224, 193, 0.22);
+      border-radius: 50%;
+      width: 290px;
+      height: 290px;
+    }
+    .visual:after { width: 210px; height: 210px; }
+    .orb {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #b4fff1, #43e0c1 35%, #087e79 72%, #073b42);
+      box-shadow: 0 0 80px rgba(67, 224, 193, 0.30);
+      z-index: 1;
+      animation: floatOrb 6s ease-in-out infinite;
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+    .float {
+      position: absolute;
+      padding: 9px 13px;
+      background: rgba(7, 17, 22, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: #dff8f3;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 2;
+      backdrop-filter: blur(8px);
+    }
+    .f1 { top: 15%; left: 7%; }
+    .f2 { right: 7%; top: 24%; }
+    .f3 { bottom: 18%; left: 10%; }
+    .f4 { bottom: 11%; right: 8%; }
+
+    /* Sections */
+    section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-head { max-width: 720px; margin-bottom: 32px; }
+    .kicker {
+      color: var(--accent);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .section-head h2 {
+      font-size: clamp(1.95rem, 3.8vw, 2.9rem);
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin: 10px 0;
+    }
+    .section-head p, .muted { color: var(--muted); }
+
+    /* Cards & Grids */
+    .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; }
+    .card {
+      background: linear-gradient(145deg, rgba(16, 35, 43, 0.92), rgba(10, 25, 32, 0.95));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 25px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--line-hover); }
+    .card p { color: var(--muted); margin: 0; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat {
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(67, 224, 193, 0.06);
+      border: 1px solid var(--line);
+    }
+    .stat strong { display: block; color: var(--accent); font-size: 1.3rem; }
+    .stat span { font-size: 0.83rem; color: var(--muted); }
+
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .skill h3, .project h3, .timeline h3, .education h3 { margin: 0 0 9px; }
+    .skill p, .project p { color: var(--muted); font-size: 0.94rem; margin: 0; }
+    .icon { font-size: 1.3rem; margin-bottom: 12px; display: inline-block; color: var(--accent); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tag {
+      font-size: 0.77rem;
+      color: #c8e4df;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Project filters & cards */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(67, 224, 193, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .project { display: flex; flex-direction: column; min-height: 270px; }
+    .project.hidden { display: none; }
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(67, 224, 193, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(67, 224, 193, 0.28);
+    }
+    .pill.blue {
+      background: rgba(99, 168, 255, 0.12);
+      color: var(--accent2);
+      border-color: rgba(99, 168, 255, 0.30);
+    }
+    .ci-badge {
+      font-size: 0.74rem;
+      color: #8cefd7;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ci-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+    .project-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Timeline & Education */
+    .timeline {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 22px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline:last-child { border: 0; }
+    .date { color: var(--accent); font-size: 0.88rem; font-weight: 700; }
+    .timeline p { color: var(--muted); margin: 0; }
+    .education { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* Contact */
+    .contact {
+      background: linear-gradient(120deg, rgba(67, 224, 193, 0.11), rgba(99, 168, 255, 0.07));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+    .contact h2 { font-size: 2rem; line-height: 1.15; margin: 8px 0; }
+    .contact p { color: var(--muted); margin: 0; }
+
+    footer { padding: 30px 0; color: #81999b; font-size: 0.85rem; border-top: 1px solid var(--line); }
+    .footer { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      nav, .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero { grid-template-columns: 1fr; padding: 64px 0 52px; gap: 34px; }
+      .visual { min-height: 290px; }
+      .about-grid, .grid3, .grid2, .education { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr; gap: 6px; }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      .nav { height: 64px; }
+      .hero h1 { font-size: 2.55rem; }
+      .card { padding: 20px; }
+      .contact { padding: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot, .orb { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#inicio">MARCOS<span>.</span>FILIPI</a><nav><a href="#sobre">Sobre</a><a href="#habilidades">Habilidades</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav><a class="btn" href="#contato">Vamos conversar ↗</a></div></header>
-<main>
-<div class="wrap hero" id="inicio">
- <div><div class="eyebrow">Portfólio profissional · Brasil</div><h1>Tecnologia com<br><em>propósito.</em></h1><p class="lead">Olá, sou <strong>Marcos Filipi</strong>. Conecto tecnologia, análise de dados e inteligência artificial para organizar informações, automatizar processos e transformar desafios em soluções práticas.</p><div class="actions"><a class="btn primary" href="#projetos">Conheça meus projetos ↓</a><a class="btn" href="#contato">Entrar em contato</a></div><div class="status"><span class="dot"></span> Aberto a oportunidades em Tecnologia, Dados e IA</div></div>
- <div class="visual" aria-label="Arte abstrata tecnológica"><span class="float f1">Python · SQL</span><span class="float f2">Data Analytics</span><span class="float f3">Automação</span><span class="float f4">AI workflows</span><div class="orb"></div></div>
-</div>
-<section id="sobre"><div class="wrap"><div class="section-head"><div class="kicker">01 · Sobre mim</div><h2>Curiosidade que vira solução.</h2></div><div class="about-grid"><div class="card"><p>Tenho interesse em tecnologia e melhoria contínua, com experiência em rotinas operacionais, organização de informações e apoio a processos. Venho direcionando minha trajetória para Análise e Desenvolvimento de Sistemas, análise de dados e inteligência artificial.<br><br>Gosto de entender como as coisas funcionam, identificar tarefas que podem ser simplificadas e construir maneiras mais eficientes de executá-las. Estudo e aplico ferramentas como Python, SQL, Excel, Power BI e soluções de IA em atividades práticas.</p></div><div class="stats"><div class="stat"><strong>TI</strong><span>Suporte e tecnologia</span></div><div class="stat"><strong>Dados</strong><span>Análise e visualização</span></div><div class="stat"><strong>IA</strong><span>Agentes e automações</span></div><div class="stat"><strong>Processos</strong><span>Organização e melhoria</span></div></div></div></div></section>
-<section id="habilidades"><div class="wrap"><div class="section-head"><div class="kicker">02 · Competências</div><h2>O que eu trago para o time.</h2><p>Conhecimentos e ferramentas que venho desenvolvendo e aplicando em estudos e projetos.</p></div><div class="grid3">
- <article class="card skill"><span class="icon">⌘</span><h3>Suporte e TI</h3><p>Fundamentos de suporte técnico, diagnóstico inicial, sistemas, redes e atendimento a usuários.</p><div class="tags"><span class="tag">Windows</span><span class="tag">Redes TCP/IP</span><span class="tag">Suporte N1/N2</span><span class="tag">Hardware</span><span class="tag">Service Desk</span></div></article>
- <article class="card skill"><span class="icon">▥</span><h3>Dados e BI</h3><p>Organização, tratamento, análise e apresentação de dados para apoiar decisões.</p><div class="tags"><span class="tag">Excel avançado</span><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">SQL / MySQL</span><span class="tag">Indicadores</span></div></article>
- <article class="card skill"><span class="icon">✳</span><h3>Desenvolvimento e IA</h3><p>Programação, automação de tarefas e experimentação com agentes e fluxos de IA.</p><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript básico</span><span class="tag">Node.js básico</span><span class="tag">React básico</span><span class="tag">Agentes de IA</span><span class="tag">Automação</span></div></article>
- </div></div></section>
-<section id="projetos"><div class="wrap"><div class="section-head"><div class="kicker">03 · Projetos</div><h2>Conhecimento em prática.</h2><p>Frentes de trabalho e projetos que demonstram minha forma de pensar e resolver problemas. Os itens abaixo devem ser atualizados com links, imagens e demonstrações reais conforme forem publicados.</p></div><div class="grid3">
- <article class="card project"><span class="icon">◈</span><h3>Central de agentes de IA</h3><p>Projeto de uma estrutura local para organizar agentes especializados, automatizar etapas de produção e permitir revisão humana antes da publicação.</p><div class="tags"><span class="tag">IA</span><span class="tag">n8n</span><span class="tag">Workflows</span></div><div class="note">Em desenvolvimento · Conceito e arquitetura</div></article>
- <article class="card project"><span class="icon">▤</span><h3>Dashboards e análise de dados</h3><p>Estudos práticos de tratamento de bases, criação de indicadores e construção de painéis para acompanhar resultados e apoiar decisões.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Power Query</span></div><div class="note">Adicionar demonstração e conjunto de dados</div></article>
- <article class="card project"><span class="icon">⌁</span><h3>Automação de processos</h3><p>Exploração de soluções para reduzir tarefas repetitivas, estruturar informações e conectar ferramentas por meio de scripts e fluxos automatizados.</p><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">IA</span></div><div class="note">Adicionar repositório e caso de uso</div></article>
- </div></div></section>
-<section id="experiencia"><div class="wrap"><div class="section-head"><div class="kicker">04 · Experiência</div><h2>Experiência que amplia a visão.</h2><p>Atuação em ambientes operacionais e administrativos, desenvolvendo organização, análise e colaboração entre áreas.</p></div>
- <div class="timeline"><div class="date">2024 · Arpros Engenharia</div><div><h3>Escritório de Projetos / PMO</h3><p>Apoio à organização de informações e rotinas de projetos; utilização de sistemas de gestão; suporte à preparação de implantação e treinamento de ferramentas; acompanhamento de cronogramas, medições e indicadores.</p></div></div>
- <div class="timeline"><div class="date">2025–2026 · Perto</div><div><h3>Operações industriais</h3><p>Atuação em ambiente de produção, seguindo procedimentos operacionais, acompanhando processos e contribuindo para a qualidade e o cumprimento das rotinas.</p></div></div>
- <div class="timeline"><div class="date">Experiências anteriores</div><div><h3>Operações, atendimento e área comercial</h3><p>Vivência em diferentes contextos profissionais, com desenvolvimento de comunicação, responsabilidade, organização, relacionamento com clientes e foco em resultados.</p></div></div>
- </div></section>
-<section id="formacao"><div class="wrap"><div class="section-head"><div class="kicker">05 · Formação</div><h2>Aprendizado contínuo.</h2></div><div class="education"><div class="card"><h3>Análise e Desenvolvimento de Sistemas</h3><p class="muted">Formação em andamento · Desenvolvimento de software, sistemas e fundamentos de tecnologia.</p></div><div class="card"><h3>Formação em Dados e IA</h3><p class="muted">Estudos e capacitação em ciência de dados, análise, Excel, Power BI, programação e aplicações de inteligência artificial.</p></div></div></div></section>
-<section id="contato"><div class="wrap"><div class="contact"><div><div class="kicker">06 · Contato</div><h2>Vamos construir algo útil?</h2><p>Estou aberto a conversar sobre oportunidades, projetos e colaboração.</p></div><div class="actions"><a class="btn primary" href="mailto:SEU_EMAIL_AQUI">Enviar e-mail ↗</a><a class="btn" href="https://www.linkedin.com/in/SEU_PERFIL_AQUI" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="btn" href="https://github.com/SEU_USUARIO_AQUI" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></div></section>
-</main>
-<footer><div class="wrap footer"><span>© <span id="year"></span> Marcos Filipi. Todos os direitos reservados.</span><span>Feito com tecnologia, curiosidade e café.</span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body></html>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio">MARCOS<span>.</span>FILIPI</a>
+      <nav aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn sm nav-cta" href="https://github.com/Marcos-d2" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="btn sm primary nav-cta" href="#contato">Vamos conversar</a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#sobre">Sobre</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#contato">Contato</a>
+      <a href="https://github.com/Marcos-d2" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="inicio">
+      <div>
+        <div class="eyebrow">Portfólio profissional · Brasil</div>
+        <h1>Tecnologia com<br /><em>propósito.</em></h1>
+        <p class="lead">
+          Olá, sou <strong>Marcos Filipi</strong>. Desenvolvo aplicações <strong>Full-Stack</strong>,
+          <strong>APIs REST</strong> e <strong>pipelines analíticos em Python &amp; SQL</strong>, conectando
+          engenharia de software, dados e IA para transformar desafios operacionais em soluções práticas.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#projetos">Ver projetos reais ↓</a>
+          <a class="btn" href="https://github.com/Marcos-d2" target="_blank" rel="noreferrer">Explorar GitHub ↗</a>
+          <a class="btn" href="#contato">Entrar em contato</a>
+        </div>
+        <div class="status">
+          <span class="dot"></span>
+          Aberto a oportunidades em Desenvolvimento Full-Stack, Dados e IA
+        </div>
+      </div>
+
+      <div class="visual" aria-label="Competências principais em destaque">
+        <span class="float f1">TypeScript · React</span>
+        <span class="float f2">Node.js · APIs</span>
+        <span class="float f3">Python · SQL · ETL</span>
+        <span class="float f4">Power BI · IA</span>
+        <div class="orb"></div>
+      </div>
+    </div>
+
+    <section id="sobre">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">01 · Sobre mim</div>
+          <h2>Curiosidade que vira solução.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <p>
+              Estudante de <strong>Análise e Desenvolvimento de Sistemas</strong>, com vivência prévia em
+              rotinas operacionais, Escritório de Projetos (PMO) e acompanhamento de indicadores. Direciono
+              minha trajetória para a interseção entre <strong>Desenvolvimento Full-Stack</strong>,
+              <strong>Engenharia &amp; Análise de Dados</strong> e <strong>Inteligência Artificial</strong>.
+              <br /><br />
+              Gosto de construir software confiável de ponta a ponta — com tipagem estrita, testes
+              automatizados, CI/CD no GitHub Actions e modelagem de dados pensada para gerar decisões
+              claras de negócio.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>Full-Stack</strong><span>React, TypeScript &amp; Node.js</span></div>
+            <div class="stat"><strong>Dados &amp; SQL</strong><span>ETL, Star Schema &amp; Power BI</span></div>
+            <div class="stat"><strong>Qualidade</strong><span>Testes automatizados &amp; CI/CD</span></div>
+            <div class="stat"><strong>IA &amp; Processos</strong><span>Agentes, automações &amp; PMO</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">02 · Competências</div>
+          <h2>O que eu trago para o time.</h2>
+          <p>Stack técnica aplicada em projetos reais publicados com testes e integração contínua.</p>
+        </div>
+        <div class="grid3">
+          <article class="card skill">
+            <span class="icon">✳</span>
+            <h3>Desenvolvimento Full-Stack</h3>
+            <p>Interfaces responsivas, APIs REST seguras com validação de contrato, autenticação JWT e arquitetura limpa.</p>
+            <div class="tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Zod &amp; OpenAPI</span>
+            </div>
+          </article>
+
+          <article class="card skill">
+            <span class="icon">▥</span>
+            <h3>Engenharia &amp; Análise de Dados</h3>
+            <p>Pipelines ETL, auditoria de qualidade de dados, modelagem dimensional, consultas analíticas e dashboards executivos.</p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQL / SQLite / MySQL</span>
+              <span class="tag">Star Schema</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">Excel &amp; Power Query</span>
+            </div>
+          </article>
+
+          <article class="card skill">
+            <span class="icon">⌘</span>
+            <h3>DevOps, Qualidade &amp; TI</h3>
+            <p>Versionamento, pipelines de CI no GitHub Actions, containerização, automação com IA e fundamentos de infraestrutura.</p>
+            <div class="tags">
+              <span class="tag">Git &amp; GitHub Actions</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Vitest &amp; Pytest</span>
+              <span class="tag">Agentes de IA</span>
+              <span class="tag">Suporte &amp; Redes</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">03 · Projetos em Destaque</div>
+          <h2>Código real, testado e publicado.</h2>
+          <p>Repositórios públicos construídos com arquitetura limpa, testes automatizados e pipelines de CI/CD ativos.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos (4)</button>
+          <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack &amp; APIs</button>
+          <button class="filter-btn" data-filter="data" role="tab" aria-selected="false">Dados, ETL &amp; SQL</button>
+        </div>
+
+        <div class="grid2" id="projectGrid">
+          <article class="card project" data-category="fullstack">
+            <div class="project-top">
+              <span class="pill">Front-end · React</span>
+              <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+            </div>
+            <h3>FinFlow Dashboard</h3>
+            <p>
+              Dashboard interativo de controle de fluxo de caixa, metas patrimoniais e simulador de juros compostos,
+              com gráficos SVG responsivos, filtros combinados, importação/exportação CSV e modo claro/escuro.
+            </p>
+            <div class="tags">
+              <span class="tag">React 19</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Tailwind v4</span>
+              <span class="tag">Vite</span>
+              <span class="tag">Vitest</span>
+            </div>
+            <div class="project-footer">
+              <a class="btn sm primary" href="https://github.com/Marcos-d2/finflow-dashboard" target="_blank" rel="noreferrer">Ver código no GitHub ↗</a>
+              <span class="muted" style="font-size:.8rem">9 testes automatizados</span>
+            </div>
+          </article>
+
+          <article class="card project" data-category="fullstack">
+            <div class="project-top">
+              <span class="pill">Back-end · API REST</span>
+              <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+            </div>
+            <h3>Pulse API</h3>
+            <p>
+              API REST em camadas para gestão de projetos, tarefas e analytics operacionais em SQL, equipada com
+              autenticação JWT (HS256), hash PBKDF2, validação Zod, rate limiting, OpenAPI 3.0 e Docker Compose.
+            </p>
+            <div class="tags">
+              <span class="tag">Node.js 22</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Express</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Docker</span>
+            </div>
+            <div class="project-footer">
+              <a class="btn sm primary" href="https://github.com/Marcos-d2/pulse-api" target="_blank" rel="noreferrer">Ver código no GitHub ↗</a>
+              <span class="muted" style="font-size:.8rem">Testes E2E com Supertest</span>
+            </div>
+          </article>
+
+          <article class="card project" data-category="data">
+            <div class="project-top">
+              <span class="pill blue">Engenharia de Dados · ETL</span>
+              <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+            </div>
+            <h3>Retail ETL Pipeline</h3>
+            <p>
+              Pipeline ETL completo em Python e SQL com camada de limpeza e Data Quality, carga em Star Schema
+              SQLite, 5 consultas analíticas (MoM, RFM, Cohort, Curva ABC e Regional) e relatório executivo HTML.
+            </p>
+            <div class="tags">
+              <span class="tag">Python 3.12</span>
+              <span class="tag">SQL Window Functions</span>
+              <span class="tag">Star Schema</span>
+              <span class="tag">Pytest</span>
+              <span class="tag">Ruff</span>
+            </div>
+            <div class="project-footer">
+              <a class="btn sm primary" href="https://github.com/Marcos-d2/retail-etl-pipeline" target="_blank" rel="noreferrer">Ver código no GitHub ↗</a>
+              <span class="muted" style="font-size:.8rem">5 análises SQL + Relatório HTML</span>
+            </div>
+          </article>
+
+          <article class="card project" data-category="data">
+            <div class="project-top">
+              <span class="pill blue">Data Analytics · BI</span>
+              <span class="ci-badge"><span class="ci-dot"></span>Publicado</span>
+            </div>
+            <h3>Análise de Vendas — Python, SQL &amp; BI</h3>
+            <p>
+              Projeto comercial end-to-end integrando tratamento e validação de dados em Python, estruturação e
+              consultas de indicadores em SQL e construção de visualizações estratégicas para Power BI.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">KPIs Comerciais</span>
+            </div>
+            <div class="project-footer">
+              <a class="btn sm primary" href="https://github.com/Marcos-d2/analise-vendas-python-sql" target="_blank" rel="noreferrer">Ver código no GitHub ↗</a>
+              <span class="muted" style="font-size:.8rem">Base + SQL + Scripts Python</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">04 · Experiência</div>
+          <h2>Experiência que amplia a visão.</h2>
+          <p>Atuação em ambientes operacionais e administrativos, desenvolvendo organização, análise e colaboração entre áreas.</p>
+        </div>
+        <div class="timeline">
+          <div class="date">2025–2026 · Perto</div>
+          <div>
+            <h3>Operações Industriais</h3>
+            <p>Atuação em ambiente de produção de alta exigência, seguindo procedimentos operacionais, acompanhando processos e contribuindo para qualidade e cumprimento de metas.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="date">2024 · Arpros Engenharia</div>
+          <div>
+            <h3>Escritório de Projetos / PMO</h3>
+            <p>Apoio à organização de informações e rotinas de projetos; utilização de sistemas de gestão; suporte à implantação e treinamento de ferramentas; acompanhamento de cronogramas, medições e indicadores.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="date">Experiências anteriores</div>
+          <div>
+            <h3>Operações, Atendimento e Área Comercial</h3>
+            <p>Vivência em diferentes contextos profissionais com foco em comunicação clara, responsabilidade, organização de informações e foco em resultados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacao">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">05 · Formação</div>
+          <h2>Aprendizado contínuo.</h2>
+        </div>
+        <div class="education">
+          <div class="card">
+            <h3>Análise e Desenvolvimento de Sistemas</h3>
+            <p class="muted">Graduação em andamento · Engenharia de software, banco de dados, arquitetura de sistemas e desenvolvimento web.</p>
+          </div>
+          <div class="card">
+            <h3>Formação em Dados, BI &amp; IA</h3>
+            <p class="muted">Estudos práticos em engenharia e análise de dados, Python, SQL, Power BI, Excel avançado e fluxos de automação com IA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="kicker">06 · Contato</div>
+            <h2>Vamos construir algo útil?</h2>
+            <p>Estou aberto a conversar sobre oportunidades em Full-Stack, Dados, projetos freelance e colaboração.</p>
+          </div>
+          <div class="actions" style="margin-top:0">
+            <a class="btn primary" href="mailto:marcosoliveiira121@outlook.com">Enviar e-mail ↗</a>
+            <button class="btn" id="copyEmailBtn" type="button">Copiar e-mail</button>
+            <a class="btn" href="https://www.linkedin.com/in/mfmarcos" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a class="btn" href="https://github.com/Marcos-d2" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer">
+      <span>© <span id="year"></span> Marcos Filipi. Todos os direitos reservados.</span>
+      <span>Full-Stack · Dados &amp; SQL · IA — Brasil</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile drawer toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Interactive project category filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('#projectGrid .project');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        projectCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Copy email shortcut
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('marcosoliveiira121@outlook.com');
+        copyEmailBtn.textContent = 'E-mail copiado ✓';
+        setTimeout(() => { copyEmailBtn.textContent = 'Copiar e-mail'; }, 2400);
+      } catch {
+        window.location.href = 'mailto:marcosoliveiira121@outlook.com';
+      }
+    });
+  </script>
+</body>
+</html>
