@@ -4,25 +4,26 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#071116" />
-  <meta name="description" content="Portfólio profissional de Marcos Filipi — Desenvolvimento Full-Stack (TypeScript, React, Node.js), Engenharia e Análise de Dados (Python, SQL, Power BI) e Automação com IA." />
-  <meta property="og:title" content="Marcos Filipi | Full-Stack, Dados & IA" />
-  <meta property="og:description" content="Projetos reais em React, TypeScript, Node.js, Python, SQL e Power BI." />
+  <meta name="description" content="Portfólio profissional de Marcos Filipi — TI, Suporte a Sistemas, Desenvolvimento Full-Stack (TypeScript, React, Node.js) e Dados (Python, SQL, Power BI)." />
+  <meta property="og:title" content="Marcos Filipi | Full-Stack, Dados &amp; TI" />
+  <meta property="og:description" content="Projetos reais com demos interativas em React, TypeScript, Node.js, Python, SQL e Power BI + Currículo para download." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://marcos-d2.github.io/myportfolio/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071116'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2343e0c1' font-family='system-ui,sans-serif' font-size='28' font-weight='800'%3EMF%3C/text%3E%3C/svg%3E" />
-  <title>Marcos Filipi | Full-Stack, Dados &amp; IA</title>
+  <title>Marcos Filipi | Full-Stack, Dados &amp; TI</title>
   <style>
     :root {
       --bg: #071116;
       --panel: #0d1b22;
       --panel2: #11242d;
       --line: rgba(164, 226, 222, 0.14);
-      --line-hover: rgba(67, 224, 193, 0.42);
+      --line-hover: rgba(67, 224, 193, 0.45);
       --text: #edf7f6;
       --muted: #9eb5b8;
       --accent: #43e0c1;
       --accent2: #63a8ff;
-      --max: 1120px;
+      --amber: #f59e0b;
+      --max: 1140px;
     }
 
     * { box-sizing: border-box; }
@@ -44,8 +45,8 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(7, 17, 22, 0.84);
+      z-index: 30;
+      background: rgba(7, 17, 22, 0.86);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
@@ -73,14 +74,13 @@
       font-size: 1.1rem;
       cursor: pointer;
     }
-
     .mobile-drawer {
       display: none;
       flex-direction: column;
       gap: 12px;
       padding: 16px 20px 22px;
       border-top: 1px solid var(--line);
-      background: rgba(7, 17, 22, 0.97);
+      background: rgba(7, 17, 22, 0.98);
     }
     .mobile-drawer.open { display: flex; }
     .mobile-drawer a { color: var(--muted); font-weight: 600; padding: 6px 0; }
@@ -95,33 +95,31 @@
       padding: 11px 18px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.03);
       color: var(--text);
       font-weight: 700;
       font-size: 0.92rem;
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
       cursor: pointer;
     }
-    .btn.primary {
-      background: var(--accent);
-      color: #05201d;
-      border-color: var(--accent);
-    }
+    .btn.primary { background: var(--accent); color: #05201d; border-color: var(--accent); }
+    .btn.amber { background: var(--amber); color: #1a1000; border-color: var(--amber); }
+    .btn.blue { background: #3b82f6; color: #ffffff; border-color: #3b82f6; }
     .btn.sm { padding: 8px 13px; font-size: 0.84rem; border-radius: 8px; }
     .btn:hover {
       transform: translateY(-2px);
       border-color: var(--line-hover);
-      box-shadow: 0 10px 28px rgba(67, 224, 193, 0.14);
+      box-shadow: 0 10px 26px rgba(67, 224, 193, 0.16);
     }
 
     /* Hero */
     .hero {
-      padding: 96px 0 84px;
+      padding: 92px 0 80px;
       display: grid;
       grid-template-columns: 1.22fr 0.78fr;
       align-items: center;
-      gap: 52px;
-      min-height: 580px;
+      gap: 50px;
+      min-height: 560px;
     }
     .eyebrow {
       color: var(--accent);
@@ -131,21 +129,21 @@
       font-weight: 800;
     }
     .hero h1 {
-      font-size: clamp(2.7rem, 5.8vw, 5rem);
+      font-size: clamp(2.7rem, 5.8vw, 4.9rem);
       line-height: 1.03;
       letter-spacing: -0.05em;
       margin: 16px 0 20px;
     }
     .hero h1 em { font-style: normal; color: var(--accent); }
-    .lead { color: var(--muted); font-size: 1.1rem; max-width: 630px; margin: 0; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 630px; margin: 0; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
     .status {
       display: inline-flex;
       align-items: center;
       gap: 9px;
       color: #b8d2d0;
       font-size: 0.86rem;
-      margin-top: 26px;
+      margin-top: 24px;
     }
     .dot {
       width: 8px;
@@ -230,11 +228,11 @@
     /* Cards & Grids */
     .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; }
     .card {
-      background: linear-gradient(145deg, rgba(16, 35, 43, 0.92), rgba(10, 25, 32, 0.95));
+      background: linear-gradient(145deg, rgba(16, 35, 43, 0.92), rgba(10, 25, 32, 0.96));
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 25px;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
     .card:hover { border-color: var(--line-hover); }
     .card p { color: var(--muted); margin: 0; }
@@ -245,18 +243,18 @@
       background: rgba(67, 224, 193, 0.06);
       border: 1px solid var(--line);
     }
-    .stat strong { display: block; color: var(--accent); font-size: 1.3rem; }
+    .stat strong { display: block; color: var(--accent); font-size: 1.28rem; }
     .stat span { font-size: 0.83rem; color: var(--muted); }
 
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .skill h3, .project h3, .timeline h3, .education h3 { margin: 0 0 9px; }
-    .skill p, .project p { color: var(--muted); font-size: 0.94rem; margin: 0; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .skill h3, .project-body h3, .timeline h3, .education h3 { margin: 0 0 9px; }
+    .skill p, .project-body p { color: var(--muted); font-size: 0.93rem; margin: 0; }
     .icon { font-size: 1.3rem; margin-bottom: 12px; display: inline-block; color: var(--accent); }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
     .tag {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: #c8e4df;
       padding: 4px 9px;
       border: 1px solid var(--line);
@@ -264,8 +262,8 @@
       background: rgba(255, 255, 255, 0.03);
     }
 
-    /* Project filters & cards */
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    /* Project filter + Preview cards with Demo/GitHub hover overlay */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
     .filter-btn {
       background: rgba(255, 255, 255, 0.02);
       color: var(--muted);
@@ -283,21 +281,67 @@
       color: var(--accent);
     }
 
-    .project { display: flex; flex-direction: column; min-height: 270px; }
+    .project {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
     .project.hidden { display: none; }
-    .project-top {
+    .project:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0a141b;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .project:hover .project-thumb img {
+      transform: scale(1.04);
+      filter: brightness(0.45);
+    }
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: rgba(7, 17, 22, 0.35);
+      backdrop-filter: blur(2px);
+    }
+    .project:hover .thumb-overlay,
+    .project:focus-within .thumb-overlay { opacity: 1; }
+
+    .project-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .project-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .pill {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(67, 224, 193, 0.12);
       color: var(--accent);
@@ -315,19 +359,12 @@
       align-items: center;
       gap: 6px;
     }
-    .ci-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      display: inline-block;
-    }
-    .project-footer {
+    .ci-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block; }
+
+    .project-actions {
       margin-top: auto;
-      padding-top: 20px;
+      padding-top: 18px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
     }
@@ -335,7 +372,7 @@
     /* Timeline & Education */
     .timeline {
       display: grid;
-      grid-template-columns: 185px 1fr;
+      grid-template-columns: 205px 1fr;
       gap: 22px;
       padding: 22px 0;
       border-bottom: 1px solid var(--line);
@@ -345,19 +382,41 @@
     .timeline p { color: var(--muted); margin: 0; }
     .education { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
-    /* Contact */
-    .contact {
-      background: linear-gradient(120deg, rgba(67, 224, 193, 0.11), rgba(99, 168, 255, 0.07));
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 36px;
-      display: flex;
-      justify-content: space-between;
+    /* Contact & Resume Section (Inspired by reference) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
       align-items: center;
-      gap: 25px;
+      background: linear-gradient(125deg, rgba(16, 35, 43, 0.94), rgba(10, 22, 30, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 38px;
     }
-    .contact h2 { font-size: 2rem; line-height: 1.15; margin: 8px 0; }
-    .contact p { color: var(--muted); margin: 0; }
+    .resume-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+    .resume-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .info-col h2 { font-size: 1.85rem; margin: 6px 0 18px; line-height: 1.15; }
+    .info-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .info-item:last-of-type { border-bottom: 0; }
+    .info-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .info-value { font-size: 0.98rem; color: var(--text); font-weight: 500; word-break: break-word; }
+    .social-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
 
     footer { padding: 30px 0; color: #81999b; font-size: 0.85rem; border-top: 1px solid var(--line); }
     .footer { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
@@ -367,17 +426,17 @@
       .menu-toggle { display: inline-flex; }
       .hero { grid-template-columns: 1fr; padding: 64px 0 52px; gap: 34px; }
       .visual { min-height: 290px; }
-      .about-grid, .grid3, .grid2, .education { grid-template-columns: 1fr; }
+      .about-grid, .grid3, .grid2, .education, .contact-grid { grid-template-columns: 1fr; }
       .timeline { grid-template-columns: 1fr; gap: 6px; }
-      .contact { align-items: flex-start; flex-direction: column; }
+      .contact-grid { padding: 26px; }
     }
 
     @media (max-width: 480px) {
       .wrap { width: min(100% - 28px, var(--max)); }
       .nav { height: 64px; }
-      .hero h1 { font-size: 2.55rem; }
+      .hero h1 { font-size: 2.5rem; }
       .card { padding: 20px; }
-      .contact { padding: 24px; }
+      .project { padding: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -398,8 +457,8 @@
         <a href="#contato">Contato</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn sm nav-cta" href="https://github.com/Marcos-d2" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="btn sm primary nav-cta" href="#contato">Vamos conversar</a>
+        <a class="btn sm amber nav-cta" href="./assets/Curriculo_Marcos_Filipi.pdf" download="Curriculo_Marcos_Filipi.pdf">Currículo PDF ↓</a>
+        <a class="btn sm primary nav-cta" href="#contato">Contato</a>
         <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Abrir menu">☰</button>
       </div>
     </div>
@@ -409,36 +468,36 @@
       <a href="#projetos">Projetos</a>
       <a href="#experiencia">Experiência</a>
       <a href="#contato">Contato</a>
-      <a href="https://github.com/Marcos-d2" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a href="./assets/Curriculo_Marcos_Filipi.pdf" download="Curriculo_Marcos_Filipi.pdf">Baixar Currículo (PDF) ↓</a>
     </div>
   </header>
 
   <main>
     <div class="wrap hero" id="inicio">
       <div>
-        <div class="eyebrow">Portfólio profissional · Brasil</div>
+        <div class="eyebrow">Gravataí – RS · Brasil</div>
         <h1>Tecnologia com<br /><em>propósito.</em></h1>
         <p class="lead">
-          Olá, sou <strong>Marcos Filipi</strong>. Desenvolvo aplicações <strong>Full-Stack</strong>,
-          <strong>APIs REST</strong> e <strong>pipelines analíticos em Python &amp; SQL</strong>, conectando
-          engenharia de software, dados e IA para transformar desafios operacionais em soluções práticas.
+          Olá, sou <strong>Marcos Filipi</strong>. Profissional em transição para TI cursando
+          <strong>Análise e Desenvolvimento de Sistemas</strong>, com foco em <strong>Suporte a Sistemas</strong>,
+          <strong>Desenvolvimento Full-Stack</strong> e <strong>Dados (Python, SQL e Power BI)</strong>.
         </p>
         <div class="actions">
-          <a class="btn primary" href="#projetos">Ver projetos reais ↓</a>
-          <a class="btn" href="https://github.com/Marcos-d2" target="_blank" rel="noreferrer">Explorar GitHub ↗</a>
-          <a class="btn" href="#contato">Entrar em contato</a>
+          <a class="btn primary" href="#projetos">Ver Demos dos Projetos ↓</a>
+          <a class="btn amber" href="./assets/Curriculo_Marcos_Filipi.pdf" download="Curriculo_Marcos_Filipi.pdf">Baixar Currículo (PDF)</a>
+          <a class="btn" href="https://github.com/Marcos-d2" target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>
         <div class="status">
           <span class="dot"></span>
-          Aberto a oportunidades em Desenvolvimento Full-Stack, Dados e IA
+          Disponível para Estágio, Suporte Técnico, Dados ou Desenvolvimento Júnior
         </div>
       </div>
 
-      <div class="visual" aria-label="Competências principais em destaque">
+      <div class="visual" aria-label="Principais competências técnicas">
         <span class="float f1">TypeScript · React</span>
         <span class="float f2">Node.js · APIs</span>
-        <span class="float f3">Python · SQL · ETL</span>
-        <span class="float f4">Power BI · IA</span>
+        <span class="float f3">Python · SQL · BI</span>
+        <span class="float f4">Sistemas &amp; Suporte</span>
         <div class="orb"></div>
       </div>
     </div>
@@ -452,21 +511,20 @@
         <div class="about-grid">
           <div class="card">
             <p>
-              Estudante de <strong>Análise e Desenvolvimento de Sistemas</strong>, com vivência prévia em
-              rotinas operacionais, Escritório de Projetos (PMO) e acompanhamento de indicadores. Direciono
-              minha trajetória para a interseção entre <strong>Desenvolvimento Full-Stack</strong>,
-              <strong>Engenharia &amp; Análise de Dados</strong> e <strong>Inteligência Artificial</strong>.
+              Sou estudante de <strong>Análise e Desenvolvimento de Sistemas (Cruzeiro do Sul)</strong> e
+              <strong>Ciência de Dados</strong>, com vivência prática em suporte a usuários, apoio à implantação
+              de sistemas empresariais (<strong>Sienge</strong>), organização de dados, relatórios e processos.
               <br /><br />
-              Gosto de construir software confiável de ponta a ponta — com tipagem estrita, testes
-              automatizados, CI/CD no GitHub Actions e modelagem de dados pensada para gerar decisões
-              claras de negócio.
+              Além da base em suporte técnico e infraestrutura, construo aplicações web em
+              <strong>React, TypeScript e Node.js</strong> e pipelines analíticos em <strong>Python, SQL e Power BI</strong>
+              com testes automatizados e integração contínua no GitHub Actions.
             </p>
           </div>
           <div class="stats">
             <div class="stat"><strong>Full-Stack</strong><span>React, TypeScript &amp; Node.js</span></div>
-            <div class="stat"><strong>Dados &amp; SQL</strong><span>ETL, Star Schema &amp; Power BI</span></div>
-            <div class="stat"><strong>Qualidade</strong><span>Testes automatizados &amp; CI/CD</span></div>
-            <div class="stat"><strong>IA &amp; Processos</strong><span>Agentes, automações &amp; PMO</span></div>
+            <div class="stat"><strong>Dados &amp; BI</strong><span>Python, SQL, Excel &amp; Power BI</span></div>
+            <div class="stat"><strong>Sistemas &amp; TI</strong><span>Suporte, Sienge &amp; Redes</span></div>
+            <div class="stat"><strong>Qualidade</strong><span>Testes, Docker &amp; CI/CD</span></div>
           </div>
         </div>
       </div>
@@ -477,46 +535,46 @@
         <div class="section-head">
           <div class="kicker">02 · Competências</div>
           <h2>O que eu trago para o time.</h2>
-          <p>Stack técnica aplicada em projetos reais publicados com testes e integração contínua.</p>
+          <p>Conhecimentos técnicos consolidados em projetos reais publicados e experiências operacionais.</p>
         </div>
         <div class="grid3">
           <article class="card skill">
             <span class="icon">✳</span>
             <h3>Desenvolvimento Full-Stack</h3>
-            <p>Interfaces responsivas, APIs REST seguras com validação de contrato, autenticação JWT e arquitetura limpa.</p>
+            <p>Interfaces modernas e responsivas, APIs REST com validação Zod, autenticação JWT e testes automatizados.</p>
             <div class="tags">
               <span class="tag">TypeScript</span>
               <span class="tag">React</span>
               <span class="tag">Node.js</span>
               <span class="tag">Express</span>
               <span class="tag">Tailwind CSS</span>
-              <span class="tag">Zod &amp; OpenAPI</span>
+              <span class="tag">OpenAPI</span>
             </div>
           </article>
 
           <article class="card skill">
             <span class="icon">▥</span>
-            <h3>Engenharia &amp; Análise de Dados</h3>
-            <p>Pipelines ETL, auditoria de qualidade de dados, modelagem dimensional, consultas analíticas e dashboards executivos.</p>
+            <h3>Dados, SQL &amp; Power BI</h3>
+            <p>Pipelines ETL, auditoria de qualidade de dados, modelagem Star Schema, SQL analítico e dashboards.</p>
             <div class="tags">
               <span class="tag">Python</span>
-              <span class="tag">SQL / SQLite / MySQL</span>
-              <span class="tag">Star Schema</span>
+              <span class="tag">SQL / MySQL / SQLite</span>
               <span class="tag">Power BI</span>
-              <span class="tag">Excel &amp; Power Query</span>
+              <span class="tag">Power Query</span>
+              <span class="tag">Excel Avançado</span>
             </div>
           </article>
 
           <article class="card skill">
             <span class="icon">⌘</span>
-            <h3>DevOps, Qualidade &amp; TI</h3>
-            <p>Versionamento, pipelines de CI no GitHub Actions, containerização, automação com IA e fundamentos de infraestrutura.</p>
+            <h3>Suporte, Sistemas &amp; DevOps</h3>
+            <p>Atendimento a usuários, manutenção, troubleshooting, implantação de sistemas, Docker e CI/CD.</p>
             <div class="tags">
+              <span class="tag">Windows &amp; Hardware</span>
+              <span class="tag">Redes TCP/IP</span>
+              <span class="tag">Sienge / ERP</span>
               <span class="tag">Git &amp; GitHub Actions</span>
               <span class="tag">Docker</span>
-              <span class="tag">Vitest &amp; Pytest</span>
-              <span class="tag">Agentes de IA</span>
-              <span class="tag">Suporte &amp; Redes</span>
             </div>
           </article>
         </div>
@@ -526,106 +584,144 @@
     <section id="projetos">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker">03 · Projetos em Destaque</div>
-          <h2>Código real, testado e publicado.</h2>
-          <p>Repositórios públicos construídos com arquitetura limpa, testes automatizados e pipelines de CI/CD ativos.</p>
+          <div class="kicker">03 · Meus Projetos</div>
+          <h2>Demos ao vivo &amp; código aberto.</h2>
+          <p>Passe o mouse sobre os projetos ou clique em <strong>Demo</strong> para testar cada solução diretamente no navegador.</p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
+        <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por área">
           <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos (4)</button>
           <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack &amp; APIs</button>
           <button class="filter-btn" data-filter="data" role="tab" aria-selected="false">Dados, ETL &amp; SQL</button>
         </div>
 
         <div class="grid2" id="projectGrid">
+          <!-- Projeto 1 -->
           <article class="card project" data-category="fullstack">
-            <div class="project-top">
-              <span class="pill">Front-end · React</span>
-              <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+            <div class="project-thumb">
+              <img src="./assets/preview-finflow.svg" alt="Preview do FinFlow Dashboard" loading="lazy" />
+              <div class="thumb-overlay">
+                <a class="btn sm primary" href="./demos/finflow/">Demo</a>
+                <a class="btn sm blue" href="https://github.com/Marcos-d2/finflow-dashboard" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
             </div>
-            <h3>FinFlow Dashboard</h3>
-            <p>
-              Dashboard interativo de controle de fluxo de caixa, metas patrimoniais e simulador de juros compostos,
-              com gráficos SVG responsivos, filtros combinados, importação/exportação CSV e modo claro/escuro.
-            </p>
-            <div class="tags">
-              <span class="tag">React 19</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">Tailwind v4</span>
-              <span class="tag">Vite</span>
-              <span class="tag">Vitest</span>
-            </div>
-            <div class="project-footer">
-              <a class="btn sm primary" href="https://github.com/Marcos-d2/finflow-dashboard" target="_blank" rel="noreferrer">Ver código no GitHub ↗</a>
-              <span class="muted" style="font-size:.8rem">9 testes automatizados</span>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">Front-end · React</span>
+                <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+              </div>
+              <h3>FinFlow Dashboard</h3>
+              <p>
+                Aplicação interativa de fluxo de caixa, metas patrimoniais e simulador de juros compostos,
+                com gráficos SVG responsivos, filtros combinados, importação/exportação CSV e modo claro/escuro.
+              </p>
+              <div class="tags">
+                <span class="tag">React 19</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Tailwind v4</span>
+                <span class="tag">Vitest</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn sm primary" href="./demos/finflow/">Abrir Demo ao Vivo ↗</a>
+                <a class="btn sm" href="https://github.com/Marcos-d2/finflow-dashboard" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
             </div>
           </article>
 
+          <!-- Projeto 2 -->
           <article class="card project" data-category="fullstack">
-            <div class="project-top">
-              <span class="pill">Back-end · API REST</span>
-              <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+            <div class="project-thumb">
+              <img src="./assets/preview-pulse.svg" alt="Preview do Pulse API Playground" loading="lazy" />
+              <div class="thumb-overlay">
+                <a class="btn sm primary" href="./demos/pulse-api/">Demo</a>
+                <a class="btn sm blue" href="https://github.com/Marcos-d2/pulse-api" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
             </div>
-            <h3>Pulse API</h3>
-            <p>
-              API REST em camadas para gestão de projetos, tarefas e analytics operacionais em SQL, equipada com
-              autenticação JWT (HS256), hash PBKDF2, validação Zod, rate limiting, OpenAPI 3.0 e Docker Compose.
-            </p>
-            <div class="tags">
-              <span class="tag">Node.js 22</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">Express</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">Docker</span>
-            </div>
-            <div class="project-footer">
-              <a class="btn sm primary" href="https://github.com/Marcos-d2/pulse-api" target="_blank" rel="noreferrer">Ver código no GitHub ↗</a>
-              <span class="muted" style="font-size:.8rem">Testes E2E com Supertest</span>
-            </div>
-          </article>
-
-          <article class="card project" data-category="data">
-            <div class="project-top">
-              <span class="pill blue">Engenharia de Dados · ETL</span>
-              <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
-            </div>
-            <h3>Retail ETL Pipeline</h3>
-            <p>
-              Pipeline ETL completo em Python e SQL com camada de limpeza e Data Quality, carga em Star Schema
-              SQLite, 5 consultas analíticas (MoM, RFM, Cohort, Curva ABC e Regional) e relatório executivo HTML.
-            </p>
-            <div class="tags">
-              <span class="tag">Python 3.12</span>
-              <span class="tag">SQL Window Functions</span>
-              <span class="tag">Star Schema</span>
-              <span class="tag">Pytest</span>
-              <span class="tag">Ruff</span>
-            </div>
-            <div class="project-footer">
-              <a class="btn sm primary" href="https://github.com/Marcos-d2/retail-etl-pipeline" target="_blank" rel="noreferrer">Ver código no GitHub ↗</a>
-              <span class="muted" style="font-size:.8rem">5 análises SQL + Relatório HTML</span>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">Back-end · API REST</span>
+                <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+              </div>
+              <h3>Pulse API</h3>
+              <p>
+                API REST em arquitetura em camadas para gestão de projetos, tarefas e analytics em SQL, com
+                autenticação JWT (HS256), Zod, rate limiting, SQLite nativo, OpenAPI 3.0 e playground interativo.
+              </p>
+              <div class="tags">
+                <span class="tag">Node.js 22</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Express</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn sm primary" href="./demos/pulse-api/">Testar API Playground ↗</a>
+                <a class="btn sm" href="https://github.com/Marcos-d2/pulse-api" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
             </div>
           </article>
 
+          <!-- Projeto 3 -->
           <article class="card project" data-category="data">
-            <div class="project-top">
-              <span class="pill blue">Data Analytics · BI</span>
-              <span class="ci-badge"><span class="ci-dot"></span>Publicado</span>
+            <div class="project-thumb">
+              <img src="./assets/preview-retail-etl.svg" alt="Preview do Retail ETL Pipeline" loading="lazy" />
+              <div class="thumb-overlay">
+                <a class="btn sm primary" href="./demos/retail-etl/">Demo</a>
+                <a class="btn sm blue" href="https://github.com/Marcos-d2/retail-etl-pipeline" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
             </div>
-            <h3>Análise de Vendas — Python, SQL &amp; BI</h3>
-            <p>
-              Projeto comercial end-to-end integrando tratamento e validação de dados em Python, estruturação e
-              consultas de indicadores em SQL e construção de visualizações estratégicas para Power BI.
-            </p>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">KPIs Comerciais</span>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill blue">Engenharia de Dados · ETL</span>
+                <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+              </div>
+              <h3>Retail ETL Pipeline</h3>
+              <p>
+                Pipeline ETL de varejo com auditoria de Data Quality, Star Schema SQLite, 5 consultas SQL
+                analíticas (MoM, RFM, Cohort, Curva ABC e Regional) e relatório executivo HTML gerado automaticamente.
+              </p>
+              <div class="tags">
+                <span class="tag">Python 3.12</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Star Schema</span>
+                <span class="tag">Pytest</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn sm primary" href="./demos/retail-etl/">Ver Relatório &amp; SQLs ↗</a>
+                <a class="btn sm" href="https://github.com/Marcos-d2/retail-etl-pipeline" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
             </div>
-            <div class="project-footer">
-              <a class="btn sm primary" href="https://github.com/Marcos-d2/analise-vendas-python-sql" target="_blank" rel="noreferrer">Ver código no GitHub ↗</a>
-              <span class="muted" style="font-size:.8rem">Base + SQL + Scripts Python</span>
+          </article>
+
+          <!-- Projeto 4 -->
+          <article class="card project" data-category="data">
+            <div class="project-thumb">
+              <img src="./assets/preview-vendas.svg" alt="Preview da Análise de Vendas Python SQL BI" loading="lazy" />
+              <div class="thumb-overlay">
+                <a class="btn sm primary" href="./demos/analise-vendas/">Demo</a>
+                <a class="btn sm blue" href="https://github.com/Marcos-d2/analise-vendas-python-sql" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill blue">Data Analytics · BI</span>
+                <span class="ci-badge"><span class="ci-dot"></span>Dados Reais</span>
+              </div>
+              <h3>Análise de Vendas — Python, SQL &amp; BI</h3>
+              <p>
+                Projeto comercial integrando tratamento de dados em Python, consultas SQL e painel interativo
+                com filtros por região e canal construídos diretamente sobre a base real de vendas.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">KPIs</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn sm primary" href="./demos/analise-vendas/">Abrir Dashboard Demo ↗</a>
+                <a class="btn sm" href="https://github.com/Marcos-d2/analise-vendas-python-sql" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
             </div>
           </article>
         </div>
@@ -635,29 +731,36 @@
     <section id="experiencia">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker">04 · Experiência</div>
-          <h2>Experiência que amplia a visão.</h2>
-          <p>Atuação em ambientes operacionais e administrativos, desenvolvendo organização, análise e colaboração entre áreas.</p>
+          <div class="kicker">04 · Experiência Profissional</div>
+          <h2>Trajetória prática e orientada a processos.</h2>
+          <p>Experiência combinando suporte a sistemas, organização de dados e operações técnicas.</p>
         </div>
         <div class="timeline">
-          <div class="date">2025–2026 · Perto</div>
+          <div class="date">Perto · Operador CNC</div>
           <div>
-            <h3>Operações Industriais</h3>
-            <p>Atuação em ambiente de produção de alta exigência, seguindo procedimentos operacionais, acompanhando processos e contribuindo para qualidade e cumprimento de metas.</p>
+            <h3>Operações Técnicas e Análise de Processos</h3>
+            <p>Operação de máquinas CNC, análise de falhas, acompanhamento de processos, ajustes operacionais, controle de qualidade e resolução ágil de problemas.</p>
           </div>
         </div>
         <div class="timeline">
-          <div class="date">2024 · Arpros Engenharia</div>
+          <div class="date">Freelancer · TI &amp; Dados</div>
           <div>
-            <h3>Escritório de Projetos / PMO</h3>
-            <p>Apoio à organização de informações e rotinas de projetos; utilização de sistemas de gestão; suporte à implantação e treinamento de ferramentas; acompanhamento de cronogramas, medições e indicadores.</p>
+            <h3>Suporte Técnico e Estruturação de Dados</h3>
+            <p>Manutenção, configuração e suporte a computadores, além de organização, tratamento e estruturação de bases de dados e relatórios.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="date">Arpros Engenharia · PMO</div>
+          <div>
+            <h3>Projetos, Dados e Suporte a Sistemas</h3>
+            <p>Apoio à implantação do sistema Sienge e suporte aos usuários; organização de dados, relatórios, cronogramas e indicadores; apoio a automações e melhorias de sistemas internos.</p>
           </div>
         </div>
         <div class="timeline">
           <div class="date">Experiências anteriores</div>
           <div>
-            <h3>Operações, Atendimento e Área Comercial</h3>
-            <p>Vivência em diferentes contextos profissionais com foco em comunicação clara, responsabilidade, organização de informações e foco em resultados.</p>
+            <h3>General Motors e Atacadão</h3>
+            <p>Vivência corporativa e operacional desenvolvendo disciplina, trabalho em equipe, comunicação e foco em resultados.</p>
           </div>
         </div>
       </div>
@@ -672,11 +775,11 @@
         <div class="education">
           <div class="card">
             <h3>Análise e Desenvolvimento de Sistemas</h3>
-            <p class="muted">Graduação em andamento · Engenharia de software, banco de dados, arquitetura de sistemas e desenvolvimento web.</p>
+            <p class="muted"><strong>Universidade Cruzeiro do Sul</strong> · Em andamento — Engenharia de software, sistemas, banco de dados e desenvolvimento web.</p>
           </div>
           <div class="card">
-            <h3>Formação em Dados, BI &amp; IA</h3>
-            <p class="muted">Estudos práticos em engenharia e análise de dados, Python, SQL, Power BI, Excel avançado e fluxos de automação com IA.</p>
+            <h3>Formação em Ciência de Dados</h3>
+            <p class="muted">Em andamento — Python, SQL/MySQL, Excel avançado, Power Query, Power BI, visualização de indicadores e IA aplicada.</p>
           </div>
         </div>
       </div>
@@ -684,17 +787,65 @@
 
     <section id="contato">
       <div class="wrap">
-        <div class="contact">
-          <div>
-            <div class="kicker">06 · Contato</div>
-            <h2>Vamos construir algo útil?</h2>
-            <p>Estou aberto a conversar sobre oportunidades em Full-Stack, Dados, projetos freelance e colaboração.</p>
+        <div class="contact-grid">
+          <div class="resume-col">
+            <svg viewBox="0 0 280 210" width="250" height="188" role="img" aria-label="Ilustração de desenvolvedor e currículo">
+              <rect x="24" y="18" width="232" height="156" rx="16" fill="#09151d" stroke="rgba(67,224,193,0.28)" stroke-width="1.5" />
+              <circle cx="44" cy="34" r="4" fill="#ef4444" />
+              <circle cx="58" cy="34" r="4" fill="#f59e0b" />
+              <circle cx="72" cy="34" r="4" fill="#10b981" />
+              <line x1="24" y1="48" x2="256" y2="48" stroke="rgba(164,226,222,0.14)" />
+              <!-- Code badges -->
+              <rect x="40" y="64" width="66" height="24" rx="6" fill="rgba(67,224,193,0.14)" stroke="#43e0c1" />
+              <text x="73" y="80" text-anchor="middle" fill="#43e0c1" font-family="ui-monospace,monospace" font-size="11" font-weight="700">TS / JS</text>
+              <rect x="116" y="64" width="66" height="24" rx="6" fill="rgba(99,168,255,0.14)" stroke="#63a8ff" />
+              <text x="149" y="80" text-anchor="middle" fill="#63a8ff" font-family="ui-monospace,monospace" font-size="11" font-weight="700">Python</text>
+              <rect x="192" y="64" width="48" height="24" rx="6" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" />
+              <text x="216" y="80" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="11" font-weight="700">SQL</text>
+              <!-- Resume lines -->
+              <rect x="40" y="104" width="128" height="8" rx="4" fill="#1e3a46" />
+              <rect x="40" y="120" width="184" height="8" rx="4" fill="#152b35" />
+              <rect x="40" y="136" width="152" height="8" rx="4" fill="#152b35" />
+              <circle cx="220" cy="140" r="18" fill="#43e0c1" fill-opacity="0.16" stroke="#43e0c1" />
+              <text x="220" y="145" text-anchor="middle" fill="#43e0c1" font-family="system-ui,sans-serif" font-size="13" font-weight="800">CV</text>
+              <rect x="92" y="182" width="96" height="8" rx="4" fill="#17313c" />
+            </svg>
+
+            <div class="resume-btns">
+              <a class="btn amber" style="flex:1;min-width:190px" href="./assets/Curriculo_Marcos_Filipi.pdf" download="Curriculo_Marcos_Filipi.pdf">
+                Baixar Currículo (PDF) ↓
+              </a>
+              <a class="btn" href="./assets/Curriculo_Marcos_Filipi.pdf" target="_blank" rel="noreferrer">
+                Visualizar PDF ↗
+              </a>
+            </div>
           </div>
-          <div class="actions" style="margin-top:0">
-            <a class="btn primary" href="mailto:marcosoliveiira121@outlook.com">Enviar e-mail ↗</a>
-            <button class="btn" id="copyEmailBtn" type="button">Copiar e-mail</button>
-            <a class="btn" href="https://www.linkedin.com/in/mfmarcos" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a class="btn" href="https://github.com/Marcos-d2" target="_blank" rel="noreferrer">GitHub ↗</a>
+
+          <div class="info-col">
+            <div class="kicker">06 · Contato</div>
+            <h2>Informações de Contato</h2>
+
+            <div class="info-item">
+              <div class="info-label">E-mail</div>
+              <div class="info-value" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <a href="mailto:marcosoliveiirafilipi121@outlook.com">marcosoliveiirafilipi121@outlook.com</a>
+                <button class="btn sm" id="copyEmailBtn" type="button">Copiar</button>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-label">Localização</div>
+              <div class="info-value">Gravataí – Rio Grande do Sul, Brasil</div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-label">Redes Sociais</div>
+              <div class="social-row">
+                <a class="btn sm" href="https://github.com/Marcos-d2" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <a class="btn sm" href="https://www.linkedin.com/in/mfmarcos" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                <a class="btn sm" href="https://www.instagram.com/marcx_ol/" target="_blank" rel="noreferrer">Instagram ↗</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -704,7 +855,12 @@
   <footer>
     <div class="wrap footer">
       <span>© <span id="year"></span> Marcos Filipi. Todos os direitos reservados.</span>
-      <span>Full-Stack · Dados &amp; SQL · IA — Brasil</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </div>
     </div>
   </footer>
 
@@ -742,15 +898,15 @@
       });
     });
 
-    // Copy email shortcut
+    // Copy email button
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     copyEmailBtn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText('marcosoliveiira121@outlook.com');
-        copyEmailBtn.textContent = 'E-mail copiado ✓';
-        setTimeout(() => { copyEmailBtn.textContent = 'Copiar e-mail'; }, 2400);
+        await navigator.clipboard.writeText('marcosoliveiirafilipi121@outlook.com');
+        copyEmailBtn.textContent = 'Copiado ✓';
+        setTimeout(() => { copyEmailBtn.textContent = 'Copiar'; }, 2200);
       } catch {
-        window.location.href = 'mailto:marcosoliveiira121@outlook.com';
+        window.location.href = 'mailto:marcosoliveiirafilipi121@outlook.com';
       }
     });
   </script>

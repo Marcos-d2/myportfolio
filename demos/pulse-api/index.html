@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pulse API — Interactive Playground Demo</title>
+  <style>
+    :root { --bg:#090d16; --panel:#0f172a; --panel2:#111c33; --line:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#10b981; --amber:#f59e0b; --purple:#818cf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.6 Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    a { color: inherit; text-decoration: none; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 20px; background:#0b1120; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+    .topbar .left { display:flex; align-items:center; gap:14px; }
+    .back { padding:6px 12px; border:1px solid var(--line); border-radius:8px; color:#cbd5e1; font-weight:600; font-size:13px; }
+    .back:hover { border-color:var(--accent); color:var(--accent); }
+    .badge-live { background:rgba(16,185,129,.15); color:#6ee7b7; border:1px solid rgba(16,185,129,.35); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+    .layout { max-width:1240px; margin:24px auto; padding:0 20px; display:grid; grid-template-columns:310px 1fr; gap:20px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+    .panel-head { padding:14px 16px; border-bottom:1px solid var(--line); font-weight:700; font-size:13px; color:#cbd5e1; display:flex; justify-content:space-between; align-items:center; }
+    .ep-list { padding:10px; display:flex; flex-direction:column; gap:8px; }
+    .ep { display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:#0b1220; border:1px solid var(--line); border-radius:10px; padding:10px 12px; color:var(--text); cursor:pointer; font-family:ui-monospace,monospace; font-size:12px; transition:.15s; }
+    .ep:hover, .ep.active { border-color:var(--accent); background:#132038; }
+    .method { padding:2px 7px; border-radius:5px; font-weight:800; font-size:10px; min-width:48px; text-align:center; }
+    .GET { background:#1d4ed8; color:#fff; }
+    .POST { background:#059669; color:#fff; }
+    .PATCH { background:#d97706; color:#fff; }
+    .main-col { display:flex; flex-direction:column; gap:18px; }
+    .req-box { padding:16px; }
+    .req-title { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+    .req-url { font-family:ui-monospace,monospace; font-size:14px; color:var(--accent); font-weight:700; }
+    .btn { background:var(--accent); color:#04131d; border:0; padding:9px 16px; border-radius:8px; font-weight:800; cursor:pointer; font-size:13px; }
+    .btn:hover { filter:brightness(1.08); }
+    .btn.secondary { background:#1e293b; color:#e2e8f0; }
+    textarea { width:100%; min-height:130px; background:#070b14; color:#e2e8f0; border:1px solid var(--line); border-radius:10px; padding:12px; font-family:ui-monospace,monospace; font-size:12.5px; resize:vertical; }
+    pre { margin:0; padding:16px; background:#070b14; color:#a7f3d0; font-family:ui-monospace,monospace; font-size:12.5px; overflow-x:auto; max-height:360px; }
+    .status-pill { padding:3px 9px; border-radius:999px; font-family:ui-monospace,monospace; font-size:11.5px; font-weight:700; }
+    .ok { background:#064e3b; color:#6ee7b7; }
+    .err { background:#7f1d1d; color:#fecaca; }
+    .curl-box { padding:12px 16px; background:#0b1220; border-top:1px solid var(--line); font-family:ui-monospace,monospace; font-size:11.5px; color:#94a3b8; overflow-x:auto; }
+    @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="back" href="../../#projetos">← Voltar ao Portfólio</a>
+      <strong>Pulse API · Playground Interativo (OpenAPI 3.0)</strong>
+      <span class="badge-live">Sandbox Interativo</span>
+    </div>
+    <a class="back" href="https://github.com/Marcos-d2/pulse-api" target="_blank" rel="noreferrer">Ver código no GitHub ↗</a>
+  </header>
+
+  <div class="layout">
+    <aside class="panel">
+      <div class="panel-head"><span>Endpoints v1</span><span style="color:#64748b">JWT Ativo</span></div>
+      <div class="ep-list" id="epList"></div>
+    </aside>
+
+    <main class="main-col">
+      <section class="panel">
+        <div class="panel-head">
+          <span id="epDesc">Selecione um endpoint</span>
+          <span style="font-size:11.5px;color:#94a3b8">Node.js 22 · TypeScript · SQLite · Zod</span>
+        </div>
+        <div class="req-box">
+          <div class="req-title">
+            <span class="req-url" id="epUrl">GET /health</span>
+            <div style="display:flex;gap:8px">
+              <button class="btn secondary" id="resetBtn" type="button">Resetar Estado</button>
+              <button class="btn" id="sendBtn" type="button">Executar Requisição ▶</button>
+            </div>
+          </div>
+          <label for="bodyInput" style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px">Payload JSON / Parâmetros</label>
+          <textarea id="bodyInput"></textarea>
+        </div>
+        <div class="curl-box" id="curlPreview"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span>Resposta JSON</span>
+          <span id="statusBadge" class="status-pill ok">200 OK · 8ms</span>
+        </div>
+        <pre id="responseOutput"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const INITIAL_STATE = () => ({
+      token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3ItMDEiLCJlbWFpbCI6Im1hcmNvc0BleGFtcGxlLmNvbSJ9.pulse_demo_sig',
+      projects: [
+        { id: 'proj-01', name: 'Plataforma Analytics', description: 'Pipeline ETL e métricas comerciais', status: 'active', created_at: '2026-11-10T10:00:00Z' },
+        { id: 'proj-02', name: 'Portal FinFlow', description: 'Dashboard financeiro em React + TS', status: 'active', created_at: '2026-12-01T14:20:00Z' }
+      ],
+      tasks: [
+        { id: 'tsk-01', project_id: 'proj-01', title: 'Implementar queries RFM e Curva ABC', status: 'done', priority: 'high', due_date: '2026-12-15' },
+        { id: 'tsk-02', project_id: 'proj-01', title: 'Configurar CI no GitHub Actions', status: 'done', priority: 'medium', due_date: '2026-12-20' },
+        { id: 'tsk-03', project_id: 'proj-02', title: 'Publicar documentação OpenAPI 3.0', status: 'in_progress', priority: 'high', due_date: '2027-01-10' },
+        { id: 'tsk-04', project_id: 'proj-02', title: 'Revisar alerta de tarefa atrasada', status: 'todo', priority: 'critical', due_date: '2025-10-01' }
+      ]
+    });
+
+    let state = INITIAL_STATE();
+
+    const endpoints = [
+      {
+        id: 'health', method: 'GET', path: '/health', desc: 'Healthcheck do serviço',
+        defaultBody: '',
+        run: () => ({ status: 200, data: { status: 'ok', service: 'pulse-api', runtime: 'Node.js 22', timestamp: new Date().toISOString() } })
+      },
+      {
+        id: 'login', method: 'POST', path: '/api/v1/auth/login', desc: 'Autentica usuário e emite JWT HS256',
+        defaultBody: JSON.stringify({ email: 'marcos@example.com', password: 'Password123!' }, null, 2),
+        run: (body) => {
+          if (!body.email || !body.password) return { status: 400, data: { error: { code: 'VALIDATION_ERROR', message: 'Informe email e password.' } } };
+          return { status: 200, data: { user: { id: 'usr-01', name: 'Marcos Filipi', email: body.email }, accessToken: state.token } };
+        }
+      },
+      {
+        id: 'listProjects', method: 'GET', path: '/api/v1/projects', desc: 'Lista todos os projetos ativos do usuário',
+        defaultBody: '',
+        run: () => ({ status: 200, data: { data: state.projects } })
+      },
+      {
+        id: 'createProject', method: 'POST', path: '/api/v1/projects', desc: 'Cria um novo projeto (validação Zod)',
+        defaultBody: JSON.stringify({ name: 'Automação IA & n8n', description: 'Workflows automatizados para relatórios' }, null, 2),
+        run: (body) => {
+          if (!body.name || body.name.length < 2) return { status: 400, data: { error: { code: 'VALIDATION_ERROR', message: 'name deve ter pelo menos 2 caracteres.' } } };
+          const proj = { id: 'proj-0' + (state.projects.length + 1), name: body.name, description: body.description || '', status: 'active', created_at: new Date().toISOString() };
+          state.projects.unshift(proj);
+          return { status: 201, data: { data: proj } };
+        }
+      },
+      {
+        id: 'listTasks', method: 'GET', path: '/api/v1/tasks?priority=high', desc: 'Lista tarefas com filtros e paginação',
+        defaultBody: JSON.stringify({ priority: 'all', status: 'all' }, null, 2),
+        run: (body) => {
+          const items = state.tasks.filter(t => (!body.priority || body.priority === 'all' || t.priority === body.priority) && (!body.status || body.status === 'all' || t.status === body.status));
+          return { status: 200, data: { data: items, pagination: { page: 1, limit: 20, total: items.length, totalPages: 1 } } };
+        }
+      },
+      {
+        id: 'createTask', method: 'POST', path: '/api/v1/tasks', desc: 'Cria tarefa vinculada a um projeto',
+        defaultBody: JSON.stringify({ projectId: 'proj-01', title: 'Criar testes de carga', priority: 'high', status: 'todo', dueDate: '2027-01-20' }, null, 2),
+        run: (body) => {
+          if (!body.title) return { status: 400, data: { error: { code: 'VALIDATION_ERROR', message: 'title é obrigatório.' } } };
+          const task = { id: 'tsk-0' + (state.tasks.length + 1), project_id: body.projectId || 'proj-01', title: body.title, status: body.status || 'todo', priority: body.priority || 'medium', due_date: body.dueDate || null };
+          state.tasks.unshift(task);
+          return { status: 201, data: { data: task } };
+        }
+      },
+      {
+        id: 'analytics', method: 'GET', path: '/api/v1/analytics/summary', desc: 'Indicadores operacionais agregados em SQL',
+        defaultBody: '',
+        run: () => {
+          const today = new Date().toISOString().slice(0, 10);
+          const total = state.tasks.length;
+          const done = state.tasks.filter(t => t.status === 'done').length;
+          const inProgress = state.tasks.filter(t => t.status === 'in_progress').length;
+          const todo = state.tasks.filter(t => t.status === 'todo').length;
+          const overdue = state.tasks.filter(t => t.status !== 'done' && t.due_date && t.due_date < today).length;
+          const byPriority = { low: 0, medium: 0, high: 0, critical: 0 };
+          state.tasks.forEach(t => { byPriority[t.priority] = (byPriority[t.priority] || 0) + 1; });
+          return {
+            status: 200,
+            data: {
+              data: {
+                projects: { total: state.projects.length, active: state.projects.filter(p => p.status === 'active').length },
+                tasks: { total, todo, inProgress, done, overdue, completionRate: total ? Number(((done / total) * 100).toFixed(1)) : 0, byPriority }
+              }
+            }
+          };
+        }
+      }
+    ];
+
+    let activeEp = endpoints[6]; // Start on analytics summary for immediate wow factor
+    const epList = document.getElementById('epList');
+    const epUrl = document.getElementById('epUrl');
+    const epDesc = document.getElementById('epDesc');
+    const bodyInput = document.getElementById('bodyInput');
+    const responseOutput = document.getElementById('responseOutput');
+    const statusBadge = document.getElementById('statusBadge');
+    const curlPreview = document.getElementById('curlPreview');
+
+    function renderSidebar() {
+      epList.innerHTML = '';
+      endpoints.forEach(ep => {
+        const btn = document.createElement('button');
+        btn.className = 'ep' + (ep.id === activeEp.id ? ' active' : '');
+        btn.innerHTML = `<span class="method ${ep.method}">${ep.method}</span><span>${ep.path}</span>`;
+        btn.onclick = () => selectEndpoint(ep);
+        epList.appendChild(btn);
+      });
+    }
+
+    function selectEndpoint(ep) {
+      activeEp = ep;
+      epUrl.textContent = `${ep.method} ${ep.path}`;
+      epDesc.textContent = ep.desc;
+      bodyInput.value = ep.defaultBody;
+      bodyInput.disabled = !ep.defaultBody;
+      if (!ep.defaultBody) bodyInput.placeholder = '// Este endpoint não requer body JSON';
+      renderSidebar();
+      execute();
+    }
+
+    function execute() {
+      let parsed = {};
+      if (bodyInput.value.trim()) {
+        try { parsed = JSON.parse(bodyInput.value); }
+        catch {
+          statusBadge.className = 'status-pill err';
+          statusBadge.textContent = '400 INVALID JSON';
+          responseOutput.textContent = JSON.stringify({ error: { code: 'INVALID_JSON', message: 'Verifique a sintaxe JSON do payload.' } }, null, 2);
+          return;
+        }
+      }
+      const res = activeEp.run(parsed);
+      const ms = Math.floor(Math.random() * 14) + 5;
+      statusBadge.className = 'status-pill ' + (res.status < 400 ? 'ok' : 'err');
+      statusBadge.textContent = `${res.status} ${res.status === 201 ? 'CREATED' : res.status < 400 ? 'OK' : 'ERROR'} · ${ms}ms`;
+      responseOutput.textContent = JSON.stringify(res.data, null, 2);
+      const authFlag = activeEp.id === 'health' || activeEp.id === 'login' ? '' : ' -H "Authorization: Bearer $TOKEN"';
+      const dataFlag = activeEp.method === 'POST' ? ` -H "Content-Type: application/json" -d '${JSON.stringify(parsed)}'` : '';
+      curlPreview.textContent = `curl -X ${activeEp.method} http://localhost:3000${activeEp.path}${authFlag}${dataFlag}`;
+    }
+
+    document.getElementById('sendBtn').onclick = execute;
+    document.getElementById('resetBtn').onclick = () => { state = INITIAL_STATE(); execute(); };
+    selectEndpoint(activeEp);
+  </script>
+</body>
+</html>

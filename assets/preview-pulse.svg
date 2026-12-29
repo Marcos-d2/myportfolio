@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="pa-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#0f1f2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#pa-bg)"/>
+  <!-- Header -->
+  <rect width="640" height="44" fill="#0b1220"/>
+  <circle cx="24" cy="22" r="5" fill="#ef4444"/>
+  <circle cx="40" cy="22" r="5" fill="#f59e0b"/>
+  <circle cx="56" cy="22" r="5" fill="#10b981"/>
+  <text x="76" y="26" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="12" font-weight="700">Pulse API v1.0 · OpenAPI Playground</text>
+  <rect x="526" y="12" width="94" height="20" rx="10" fill="#064e3b"/>
+  <text x="573" y="25.5" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="10" font-weight="700">200 OK · 14ms</text>
+
+  <!-- Left Endpoint List -->
+  <g transform="translate(20,60)">
+    <rect width="248" height="280" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="14" y="24" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="10" font-weight="700">ENDPOINTS REST</text>
+
+    <rect x="12" y="38" width="224" height="34" rx="7" fill="#1e293b"/>
+    <rect x="18" y="46" width="40" height="18" rx="4" fill="#059669"/>
+    <text x="38" y="58.5" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">POST</text>
+    <text x="66" y="58.5" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="10">/api/v1/auth/login</text>
+
+    <rect x="12" y="80" width="224" height="34" rx="7" fill="#111827" stroke="#1e293b"/>
+    <rect x="18" y="88" width="40" height="18" rx="4" fill="#2563eb"/>
+    <text x="38" y="100.5" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">GET</text>
+    <text x="66" y="100.5" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="10">/api/v1/projects</text>
+
+    <rect x="12" y="122" width="224" height="34" rx="7" fill="#111827" stroke="#1e293b"/>
+    <rect x="18" y="130" width="40" height="18" rx="4" fill="#059669"/>
+    <text x="38" y="142.5" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">POST</text>
+    <text x="66" y="142.5" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="10">/api/v1/tasks</text>
+
+    <rect x="12" y="164" width="224" height="34" rx="7" fill="#172554" stroke="#38bdf8"/>
+    <rect x="18" y="172" width="40" height="18" rx="4" fill="#2563eb"/>
+    <text x="38" y="184.5" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">GET</text>
+    <text x="66" y="184.5" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="10">/api/v1/analytics</text>
+
+    <rect x="12" y="206" width="224" height="34" rx="7" fill="#111827" stroke="#1e293b"/>
+    <rect x="18" y="214" width="40" height="18" rx="4" fill="#d97706"/>
+    <text x="38" y="226.5" text-anchor="middle" fill="#fff" font-family="ui-monospace,monospace" font-size="9" font-weight="700">PATCH</text>
+    <text x="66" y="226.5" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="10">/api/v1/tasks/:id</text>
+  </g>
+
+  <!-- Right JSON Response -->
+  <g transform="translate(282,60)">
+    <rect width="338" height="280" rx="12" fill="#0b1120" stroke="#1e293b"/>
+    <text x="16" y="24" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">GET /api/v1/analytics/summary</text>
+    <line x1="0" y1="36" x2="338" y2="36" stroke="#1e293b"/>
+    <text x="16" y="60" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11.5">{</text>
+    <text x="30" y="80" fill="#818cf8" font-family="ui-monospace,monospace" font-size="11.5">"data": {</text>
+    <text x="46" y="100" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="11.5">"projects": { "total": 4, "active": 3 },</text>
+    <text x="46" y="120" fill="#818cf8" font-family="ui-monospace,monospace" font-size="11.5">"tasks": {</text>
+    <text x="64" y="140" fill="#34d399" font-family="ui-monospace,monospace" font-size="11.5">"total": 24, "done": 17,</text>
+    <text x="64" y="160" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="11.5">"inProgress": 5, "overdue": 1,</text>
+    <text x="64" y="180" fill="#43e0c1" font-family="ui-monospace,monospace" font-size="11.5">"completionRate": 70.8,</text>
+    <text x="64" y="200" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="11.5">"byPriority": { "high": 8, "critical": 2 }</text>
+    <text x="46" y="220" fill="#818cf8" font-family="ui-monospace,monospace" font-size="11.5">}</text>
+    <text x="30" y="240" fill="#818cf8" font-family="ui-monospace,monospace" font-size="11.5">}</text>
+    <text x="16" y="260" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11.5">}</text>
+  </g>
+</svg>

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retail ETL — Relatório Executivo de Varejo</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 32px 20px; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    .subtitle { color: #475569; margin: 0 0 24px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #64748b;
+    }
+    .kpi-value { font-size: 24px; font-weight: 700; margin-top: 6px; color: #0f172a; }
+    .section { margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; }
+    th { color: #475569; font-size: 12px; text-transform: uppercase; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .badge-A { background: #dcfce7; color: #166534; }
+    .badge-B { background: #fef3c7; color: #92400e; }
+    .badge-C { background: #f1f5f9; color: #475569; }
+  </style>
+</head>
+<body>
+<div style="background:#0f172a;color:#f8fafc;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px">
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="../../#projetos" style="color:#e2e8f0;text-decoration:none;border:1px solid #334155;padding:6px 12px;border-radius:8px;font-weight:600">← Voltar ao Portfólio</a>
+    <strong>Retail ETL Pipeline · Relatório Real Gerado em Python + SQL (1.200 pedidos)</strong>
+  </div>
+  <a href="https://github.com/Marcos-d2/retail-etl-pipeline" target="_blank" rel="noreferrer" style="color:#38bdf8;text-decoration:none;border:1px solid #334155;padding:6px 12px;border-radius:8px;font-weight:600">Ver código no GitHub ↗</a>
+</div>
+
+  <div class="container">
+    <h1>Relatório Executivo — Retail ETL Pipeline</h1>
+    <p class="subtitle">
+      Qualidade de dados:
+      <strong>1200/1205</strong> registros aprovados
+      (99.59%) • 5 anomalias filtradas.
+    </p>
+
+    <div class="kpis">
+      <div class="card">
+        <div class="kpi-label">Receita Líquida</div>
+        <div class="kpi-value">R$ 3.802.595,77</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Margem Bruta</div>
+        <div class="kpi-value">37.3%</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Pedidos Válidos</div>
+        <div class="kpi-value">1200</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Ticket Médio</div>
+        <div class="kpi-value">R$ 3.168,83</div>
+      </div>
+    </div>
+
+    <div class="card section">
+      <h2>Evolução Mensal de Receita</h2>
+      <svg viewBox="0 0 712 190" width="100%" height="200"><rect x="24" y="63.0" width="32" height="92.0" rx="5" fill="#4f46e5"><title>2026-01: R$ 253.178,85</title></rect><text x="40" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-01</text><rect x="78" y="33.9" width="32" height="121.1" rx="5" fill="#4f46e5"><title>2026-02: R$ 333.215,26</title></rect><text x="94" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-02</text><rect x="132" y="19.3" width="32" height="135.7" rx="5" fill="#4f46e5"><title>2026-03: R$ 373.650,20</title></rect><text x="148" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-03</text><rect x="186" y="41.6" width="32" height="113.4" rx="5" fill="#4f46e5"><title>2026-04: R$ 312.141,21</title></rect><text x="202" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-04</text><rect x="240" y="67.3" width="32" height="87.7" rx="5" fill="#4f46e5"><title>2026-05: R$ 241.473,96</title></rect><text x="256" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-05</text><rect x="294" y="54.5" width="32" height="100.5" rx="5" fill="#4f46e5"><title>2026-06: R$ 276.601,95</title></rect><text x="310" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-06</text><rect x="348" y="35.1" width="32" height="119.9" rx="5" fill="#4f46e5"><title>2026-07: R$ 330.099,87</title></rect><text x="364" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-07</text><rect x="402" y="25.7" width="32" height="129.3" rx="5" fill="#4f46e5"><title>2026-08: R$ 356.023,18</title></rect><text x="418" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-08</text><rect x="456" y="17.5" width="32" height="137.5" rx="5" fill="#4f46e5"><title>2026-09: R$ 378.413,47</title></rect><text x="472" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-09</text><rect x="510" y="15.0" width="32" height="140.0" rx="5" fill="#4f46e5"><title>2026-10: R$ 385.377,69</title></rect><text x="526" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-10</text><rect x="564" y="70.6" width="32" height="84.4" rx="5" fill="#4f46e5"><title>2026-11: R$ 232.294,79</title></rect><text x="580" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-11</text><rect x="618" y="35.1" width="32" height="119.9" rx="5" fill="#4f46e5"><title>2026-12: R$ 330.125,34</title></rect><text x="634" y="176" text-anchor="middle" font-size="11" fill="#64748b">26-12</text></svg>
+    </div>
+
+    <div class="card section">
+      <h2>Segmentação RFM de Clientes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Segmento</th>
+            <th>Clientes</th>
+            <th>Recência Média</th>
+            <th>Frequência Média</th>
+            <th>Receita Total</th>
+          </tr>
+        </thead>
+        <tbody><tr><td>Campeões</td><td>72</td><td>24.8 dias</td><td>5.86</td><td>R$ 1.559.195,62</td></tr><tr><td>Em Risco (Alto Valor)</td><td>63</td><td>108.6 dias</td><td>4.49</td><td>R$ 1.144.644,52</td></tr><tr><td>Clientes Fiéis</td><td>53</td><td>26.8 dias</td><td>4.17</td><td>R$ 490.559,35</td></tr><tr><td>Hibernando</td><td>87</td><td>149.6 dias</td><td>2.61</td><td>R$ 478.166,98</td></tr><tr><td>Novos Promissores</td><td>23</td><td>26.7 dias</td><td>2.04</td><td>R$ 130.029,30</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card section">
+      <h2>Curva ABC de Produtos (Pareto)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Classe</th>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th>Unidades</th>
+            <th>Receita Líquida</th>
+            <th>Acumulado</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><span class='badge badge-A'>A</span></td><td>Notebook Pro 15</td><td>Eletrônicos</td><td>413</td><td>R$ 1.954.945,95</td><td>51.41%</td></tr><tr><td><span class='badge badge-A'>A</span></td><td>Monitor 4K Ultrawide</td><td>Eletrônicos</td><td>351</td><td>R$ 844.662,00</td><td>73.62%</td></tr><tr><td><span class='badge badge-B'>B</span></td><td>Cadeira Ergonomica Mesh</td><td>Escritório</td><td>180</td><td>R$ 329.899,50</td><td>82.3%</td></tr><tr><td><span class='badge badge-B'>B</span></td><td>Mesa Standing Desk</td><td>Escritório</td><td>135</td><td>R$ 281.634,00</td><td>89.71%</td></tr><tr><td><span class='badge badge-B'>B</span></td><td>Teclado Mecânico RGB</td><td>Periféricos</td><td>279</td><td>R$ 147.950,46</td><td>93.6%</td></tr><tr><td><span class='badge badge-C'>C</span></td><td>Headset Noise Cancelling</td><td>Áudio</td><td>92</td><td>R$ 105.931,65</td><td>96.38%</td></tr><tr><td><span class='badge badge-C'>C</span></td><td>Mouse Ergonomico Wireless</td><td>Periféricos</td><td>177</td><td>R$ 56.313,91</td><td>97.86%</td></tr><tr><td><span class='badge badge-C'>C</span></td><td>Webcam Full HD 60fps</td><td>Periféricos</td><td>81</td><td>R$ 35.201,60</td><td>98.79%</td></tr><tr><td><span class='badge badge-C'>C</span></td><td>SSD NVMe 2TB</td><td>Armazenamento</td><td>26</td><td>R$ 22.564,90</td><td>99.38%</td></tr><tr><td><span class='badge badge-C'>C</span></td><td>Hub USB-C 10 em 1</td><td>Acessórios</td><td>39</td><td>R$ 10.532,25</td><td>99.66%</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card section">
+      <h2>Top Estados por Receita</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Região</th>
+            <th>UF</th>
+            <th>Pedidos</th>
+            <th>Receita Líquida</th>
+            <th>Margem</th>
+          </tr>
+        </thead>
+        <tbody><tr><td>Sudeste</td><td>SP</td><td>330</td><td>R$ 1.016.455,61</td><td>37.65%</td></tr><tr><td>Sudeste</td><td>MG</td><td>162</td><td>R$ 524.825,92</td><td>36.94%</td></tr><tr><td>Sudeste</td><td>RJ</td><td>151</td><td>R$ 489.215,13</td><td>37.44%</td></tr><tr><td>Sul</td><td>PR</td><td>119</td><td>R$ 370.514,70</td><td>36.68%</td></tr><tr><td>Sul</td><td>RS</td><td>125</td><td>R$ 363.480,41</td><td>38.11%</td></tr><tr><td>Sul</td><td>SC</td><td>98</td><td>R$ 354.997,85</td><td>36.24%</td></tr><tr><td>Nordeste</td><td>BA</td><td>90</td><td>R$ 311.747,71</td><td>37.35%</td></tr><tr><td>Nordeste</td><td>PE</td><td>53</td><td>R$ 148.011,69</td><td>37.4%</td></tr></tbody>
+      </table>
+    </div>
+
+<div class="card section">
+  <h2>Auditoria de Qualidade de Dados (Data Quality JSON)</h2>
+  <pre style="overflow-x:auto;font-size:12.5px;background:#0f172a;color:#86efac;padding:14px;border-radius:10px">{
+  &quot;raw_rows&quot;: 1205,
+  &quot;valid_rows&quot;: 1200,
+  &quot;rejected_rows&quot;: 5,
+  &quot;rejection_reasons&quot;: {
+    &quot;duplicate_order_id&quot;: 2,
+    &quot;invalid_business_bounds&quot;: 1,
+    &quot;invalid_order_date&quot;: 1,
+    &quot;missing_required_identifier&quot;: 1
+  },
+  &quot;pass_rate_pct&quot;: 99.59
+}</pre>
+</div>
+<div class="card section">
+  <h2>Consultas SQL Analíticas Executadas no Star Schema</h2>
+  <details style='margin-bottom:10px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#f8fafc'><summary style='cursor:pointer;font-weight:700;color:#1e293b'>01_monthly_revenue_growth.sql</summary><pre style='overflow-x:auto;font-size:12.5px;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;margin-top:10px'>-- 01. Receita Mensal, Margem Bruta e Crescimento MoM (Window Functions)
+WITH monthly AS (
+    SELECT
+        d.year_month,
+        COUNT(DISTINCT f.order_id) AS total_orders,
+        COUNT(DISTINCT f.customer_id) AS active_customers,
+        ROUND(SUM(f.net_revenue), 2) AS net_revenue,
+        ROUND(SUM(f.gross_margin), 2) AS gross_margin,
+        ROUND(SUM(f.net_revenue) / COUNT(DISTINCT f.order_id), 2) AS avg_ticket
+    FROM fact_sales f
+    JOIN dim_dates d ON d.date_key = f.order_date
+    GROUP BY d.year_month
+)
+SELECT
+    year_month,
+    total_orders,
+    active_customers,
+    net_revenue,
+    gross_margin,
+    ROUND((gross_margin / NULLIF(net_revenue, 0)) * 100.0, 2) AS margin_pct,
+    avg_ticket,
+    ROUND(
+        SUM(net_revenue) OVER (ORDER BY year_month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW),
+        2
+    ) AS cumulative_revenue,
+    ROUND(
+        CASE
+            WHEN LAG(net_revenue) OVER (ORDER BY year_month) IS NULL THEN NULL
+            ELSE (
+                (net_revenue - LAG(net_revenue) OVER (ORDER BY year_month))
+                / LAG(net_revenue) OVER (ORDER BY year_month)
+            ) * 100.0
+        END,
+        2
+    ) AS mom_growth_pct
+FROM monthly
+ORDER BY year_month;
+</pre></details><details style='margin-bottom:10px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#f8fafc'><summary style='cursor:pointer;font-weight:700;color:#1e293b'>02_rfm_segmentation.sql</summary><pre style='overflow-x:auto;font-size:12.5px;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;margin-top:10px'>-- 02. Segmentação RFM (Recency, Frequency, Monetary) com NTILE
+WITH reference AS (
+    SELECT MAX(order_date) AS max_date FROM fact_sales
+),
+customer_metrics AS (
+    SELECT
+        c.customer_id,
+        c.customer_name,
+        c.region,
+        CAST(julianday((SELECT max_date FROM reference)) - julianday(MAX(f.order_date)) AS INTEGER) AS recency_days,
+        COUNT(DISTINCT f.order_id) AS frequency,
+        ROUND(SUM(f.net_revenue), 2) AS monetary
+    FROM fact_sales f
+    JOIN dim_customers c ON c.customer_id = f.customer_id
+    GROUP BY c.customer_id, c.customer_name, c.region
+),
+scored AS (
+    SELECT
+        *,
+        NTILE(4) OVER (ORDER BY recency_days DESC) AS r_score,
+        NTILE(4) OVER (ORDER BY frequency ASC) AS f_score,
+        NTILE(4) OVER (ORDER BY monetary ASC) AS m_score
+    FROM customer_metrics
+),
+segmented AS (
+    SELECT
+        *,
+        CASE
+            WHEN r_score &gt;= 3 AND f_score &gt;= 3 AND m_score &gt;= 3 THEN &#x27;Campeões&#x27;
+            WHEN r_score &gt;= 3 AND f_score &gt;= 2 THEN &#x27;Clientes Fiéis&#x27;
+            WHEN r_score &gt;= 3 AND f_score = 1 THEN &#x27;Novos Promissores&#x27;
+            WHEN r_score &lt;= 2 AND m_score &gt;= 3 THEN &#x27;Em Risco (Alto Valor)&#x27;
+            ELSE &#x27;Hibernando&#x27;
+        END AS rfm_segment
+    FROM scored
+)
+SELECT
+    rfm_segment,
+    COUNT(*) AS customer_count,
+    ROUND(AVG(recency_days), 1) AS avg_recency_days,
+    ROUND(AVG(frequency), 2) AS avg_frequency,
+    ROUND(SUM(monetary), 2) AS total_revenue,
+    ROUND(AVG(monetary), 2) AS avg_ltv
+FROM segmented
+GROUP BY rfm_segment
+ORDER BY total_revenue DESC;
+</pre></details><details style='margin-bottom:10px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#f8fafc'><summary style='cursor:pointer;font-weight:700;color:#1e293b'>03_cohort_retention.sql</summary><pre style='overflow-x:auto;font-size:12.5px;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;margin-top:10px'>-- 03. Retenção por Safra (Cohort Retention Analysis)
+WITH customer_cohorts AS (
+    SELECT
+        customer_id,
+        SUBSTR(first_order_date, 1, 7) AS cohort_month
+    FROM dim_customers
+),
+order_activity AS (
+    SELECT
+        f.customer_id,
+        cc.cohort_month,
+        d.year_month AS activity_month,
+        (
+            (CAST(SUBSTR(d.year_month, 1, 4) AS INTEGER) - CAST(SUBSTR(cc.cohort_month, 1, 4) AS INTEGER)) * 12
+            + (CAST(SUBSTR(d.year_month, 6, 2) AS INTEGER) - CAST(SUBSTR(cc.cohort_month, 6, 2) AS INTEGER))
+        ) AS months_since_first
+    FROM fact_sales f
+    JOIN dim_dates d ON d.date_key = f.order_date
+    JOIN customer_cohorts cc ON cc.customer_id = f.customer_id
+),
+cohort_sizes AS (
+    SELECT
+        cohort_month,
+        COUNT(DISTINCT customer_id) AS cohort_size
+    FROM customer_cohorts
+    GROUP BY cohort_month
+)
+SELECT
+    oa.cohort_month,
+    cs.cohort_size,
+    oa.months_since_first,
+    COUNT(DISTINCT oa.customer_id) AS retained_customers,
+    ROUND((COUNT(DISTINCT oa.customer_id) * 100.0) / cs.cohort_size, 1) AS retention_rate_pct
+FROM order_activity oa
+JOIN cohort_sizes cs ON cs.cohort_month = oa.cohort_month
+WHERE oa.months_since_first &gt;= 0
+GROUP BY oa.cohort_month, cs.cohort_size, oa.months_since_first
+ORDER BY oa.cohort_month, oa.months_since_first;
+</pre></details><details style='margin-bottom:10px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#f8fafc'><summary style='cursor:pointer;font-weight:700;color:#1e293b'>04_abc_products.sql</summary><pre style='overflow-x:auto;font-size:12.5px;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;margin-top:10px'>-- 04. Curva ABC (Análise de Pareto de Produtos)
+WITH product_sales AS (
+    SELECT
+        p.product_id,
+        p.product_name,
+        p.category,
+        SUM(f.quantity) AS units_sold,
+        ROUND(SUM(f.net_revenue), 2) AS net_revenue,
+        ROUND(SUM(f.gross_margin), 2) AS gross_margin
+    FROM fact_sales f
+    JOIN dim_products p ON p.product_id = f.product_id
+    GROUP BY p.product_id, p.product_name, p.category
+),
+ranked AS (
+    SELECT
+        *,
+        SUM(net_revenue) OVER () AS total_revenue,
+        SUM(net_revenue) OVER (ORDER BY net_revenue DESC, product_id ASC) AS cumulative_revenue
+    FROM product_sales
+)
+SELECT
+    product_id,
+    product_name,
+    category,
+    units_sold,
+    net_revenue,
+    gross_margin,
+    ROUND((net_revenue / NULLIF(total_revenue, 0)) * 100.0, 2) AS revenue_share_pct,
+    ROUND((cumulative_revenue / NULLIF(total_revenue, 0)) * 100.0, 2) AS cumulative_share_pct,
+    CASE
+        WHEN (cumulative_revenue / NULLIF(total_revenue, 0)) &lt;= 0.80 THEN &#x27;A&#x27;
+        WHEN (cumulative_revenue / NULLIF(total_revenue, 0)) &lt;= 0.95 THEN &#x27;B&#x27;
+        ELSE &#x27;C&#x27;
+    END AS abc_class
+FROM ranked
+ORDER BY net_revenue DESC;
+</pre></details><details style='margin-bottom:10px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#f8fafc'><summary style='cursor:pointer;font-weight:700;color:#1e293b'>05_regional_performance.sql</summary><pre style='overflow-x:auto;font-size:12.5px;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;margin-top:10px'>-- 05. Performance Comercial por Região e UF
+SELECT
+    c.region,
+    c.state,
+    COUNT(DISTINCT f.order_id) AS total_orders,
+    COUNT(DISTINCT f.customer_id) AS unique_customers,
+    ROUND(SUM(f.net_revenue), 2) AS net_revenue,
+    ROUND(SUM(f.gross_margin), 2) AS gross_margin,
+    ROUND((SUM(f.gross_margin) / NULLIF(SUM(f.net_revenue), 0)) * 100.0, 2) AS margin_pct,
+    ROUND(SUM(f.net_revenue) / COUNT(DISTINCT f.order_id), 2) AS avg_ticket
+FROM fact_sales f
+JOIN dim_customers c ON c.customer_id = f.customer_id
+GROUP BY c.region, c.state
+ORDER BY net_revenue DESC;
+</pre></details>
+</div>
+  </div>
+</body>
+</html>

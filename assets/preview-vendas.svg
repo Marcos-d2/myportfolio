@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="vd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07131a"/>
+      <stop offset="100%" stop-color="#0f2933"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#vd-bg)"/>
+  <rect width="640" height="44" fill="#061017"/>
+  <text x="20" y="27" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Análise de Vendas · Python, SQL &amp; Power BI</text>
+  <rect x="514" y="12" width="106" height="20" rx="10" fill="#713f12"/>
+  <text x="567" y="25.5" text-anchor="middle" fill="#fde047" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700">BI Dashboard</text>
+
+  <!-- KPI strip -->
+  <g transform="translate(20,58)">
+    <rect width="192" height="58" rx="10" fill="#0d1e26" stroke="#1e3a46"/>
+    <text x="14" y="22" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="9.5">Faturamento Total</text>
+    <text x="14" y="44" fill="#43e0c1" font-family="system-ui,sans-serif" font-size="16" font-weight="700">SQL + Python</text>
+
+    <rect x="204" width="192" height="58" rx="10" fill="#0d1e26" stroke="#1e3a46"/>
+    <text x="218" y="22" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="9.5">Ticket Médio</text>
+    <text x="218" y="44" fill="#63a8ff" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Por Categoria</text>
+
+    <rect x="408" width="192" height="58" rx="10" fill="#0d1e26" stroke="#1e3a46"/>
+    <text x="422" y="22" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="9.5">Regiões Analisadas</text>
+    <text x="422" y="44" fill="#fde047" font-family="system-ui,sans-serif" font-size="16" font-weight="700">KPIs Comerciais</text>
+  </g>
+
+  <!-- Horizontal Bars by Product/Category -->
+  <g transform="translate(20,132)">
+    <rect width="600" height="208" rx="12" fill="#0d1e26" stroke="#1e3a46"/>
+    <text x="18" y="26" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">Receita por Categoria &amp; Canal de Venda (vendas.csv)</text>
+
+    <text x="18" y="64" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11">Eletrônicos</text>
+    <rect x="130" y="51" width="420" height="18" rx="5" fill="#16323e"/>
+    <rect x="130" y="51" width="370" height="18" rx="5" fill="#43e0c1"/>
+
+    <text x="18" y="102" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11">Informática</text>
+    <rect x="130" y="89" width="420" height="18" rx="5" fill="#16323e"/>
+    <rect x="130" y="89" width="295" height="18" rx="5" fill="#38bdf8"/>
+
+    <text x="18" y="140" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11">Acessórios</text>
+    <rect x="130" y="127" width="420" height="18" rx="5" fill="#16323e"/>
+    <rect x="130" y="127" width="215" height="18" rx="5" fill="#818cf8"/>
+
+    <text x="18" y="178" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11">Periféricos</text>
+    <rect x="130" y="165" width="420" height="18" rx="5" fill="#16323e"/>
+    <rect x="130" y="165" width="160" height="18" rx="5" fill="#fbbf24"/>
+  </g>
+</svg>

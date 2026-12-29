@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="et-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c1322"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#et-bg)"/>
+  <rect width="640" height="44" fill="#090f1d"/>
+  <text x="20" y="27" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Retail ETL Pipeline · Relatório Executivo SQL</text>
+  <rect x="478" y="12" width="142" height="20" rx="10" fill="#1e3a8a"/>
+  <text x="549" y="25.5" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700">Data Quality 99.6%</text>
+
+  <!-- Pipeline stages -->
+  <g transform="translate(20,58)">
+    <rect width="138" height="44" rx="9" fill="#111827" stroke="#334155"/>
+    <text x="69" y="20" text-anchor="middle" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="10" font-weight="700">1. EXTRACT</text>
+    <text x="69" y="34" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="9">CSV 1.205 pedidos</text>
+
+    <rect x="154" width="138" height="44" rx="9" fill="#111827" stroke="#334155"/>
+    <text x="223" y="20" text-anchor="middle" fill="#fbbf24" font-family="system-ui,sans-serif" font-size="10" font-weight="700">2. TRANSFORM</text>
+    <text x="223" y="34" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="9">Limpeza &amp; Dedupl.</text>
+
+    <rect x="308" width="138" height="44" rx="9" fill="#111827" stroke="#334155"/>
+    <text x="377" y="20" text-anchor="middle" fill="#a78bfa" font-family="system-ui,sans-serif" font-size="10" font-weight="700">3. STAR SCHEMA</text>
+    <text x="377" y="34" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="9">Dimensões + Fato</text>
+
+    <rect x="462" width="138" height="44" rx="9" fill="#111827" stroke="#10b981"/>
+    <text x="531" y="20" text-anchor="middle" fill="#34d399" font-family="system-ui,sans-serif" font-size="10" font-weight="700">4. ANALYTICS</text>
+    <text x="531" y="34" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="9">RFM · Cohort · ABC</text>
+  </g>
+
+  <!-- Main Revenue & RFM area -->
+  <g transform="translate(20,118)">
+    <rect width="340" height="222" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="16" y="24" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Evolução Mensal · Window Functions</text>
+    <polyline points="24,180 56,158 88,162 120,138 152,144 184,118 216,126 248,96 280,104 316,66" fill="none" stroke="#6366f1" stroke-width="3"/>
+    <polygon points="24,180 56,158 88,162 120,138 152,144 184,118 216,126 248,96 280,104 316,66 316,196 24,196" fill="#6366f1" fill-opacity="0.16"/>
+    <circle cx="316" cy="66" r="5" fill="#38bdf8"/>
+    <text x="16" y="210" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="9.5">SELECT year_month, LAG(net_revenue) OVER (...)</text>
+  </g>
+
+  <g transform="translate(374,118)">
+    <rect width="246" height="222" rx="12" fill="#0f172a" stroke="#1e293b"/>
+    <text x="16" y="24" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Curva ABC &amp; RFM</text>
+    <rect x="16" y="44" width="214" height="32" rx="7" fill="#111827"/>
+    <rect x="24" y="52" width="22" height="16" rx="8" fill="#14532d"/>
+    <text x="35" y="63.5" text-anchor="middle" fill="#86efac" font-family="system-ui,sans-serif" font-size="9" font-weight="700">A</text>
+    <text x="54" y="63.5" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10">Notebook Pro 15</text>
+    <text x="220" y="63.5" text-anchor="end" fill="#34d399" font-family="ui-monospace,monospace" font-size="10">42%</text>
+
+    <rect x="16" y="84" width="214" height="32" rx="7" fill="#111827"/>
+    <rect x="24" y="92" width="22" height="16" rx="8" fill="#14532d"/>
+    <text x="35" y="103.5" text-anchor="middle" fill="#86efac" font-family="system-ui,sans-serif" font-size="9" font-weight="700">A</text>
+    <text x="54" y="103.5" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10">Monitor 4K Ultra</text>
+    <text x="220" y="103.5" text-anchor="end" fill="#34d399" font-family="ui-monospace,monospace" font-size="10">24%</text>
+
+    <rect x="16" y="124" width="214" height="32" rx="7" fill="#111827"/>
+    <rect x="24" y="132" width="22" height="16" rx="8" fill="#78350f"/>
+    <text x="35" y="143.5" text-anchor="middle" fill="#fde68a" font-family="system-ui,sans-serif" font-size="9" font-weight="700">B</text>
+    <text x="54" y="143.5" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10">Standing Desk</text>
+    <text x="220" y="143.5" text-anchor="end" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="10">11%</text>
+
+    <rect x="16" y="168" width="214" height="38" rx="8" fill="#1e1b4b" stroke="#4f46e5"/>
+    <text x="26" y="185" fill="#c7d2fe" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700">Segmento Campeões (RFM)</text>
+    <text x="26" y="199" fill="#818cf8" font-family="ui-monospace,monospace" font-size="9">NTILE(4) · Alta retenção e LTV</text>
+  </g>
+</svg>

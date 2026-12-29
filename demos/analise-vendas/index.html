@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Análise de Vendas — Demo Interativa (Python, SQL &amp; BI)</title>
+  <style>
+    :root { --bg:#071116; --panel:#0d1b22; --line:rgba(164,226,222,.15); --text:#edf7f6; --muted:#9eb5b8; --accent:#43e0c1; --blue:#63a8ff; --amber:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.6 Inter, system-ui, sans-serif; background:var(--bg); color:var(--text); }
+    a { color:inherit; text-decoration:none; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 20px; background:#09151b; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+    .btn { padding:6px 12px; border:1px solid var(--line); border-radius:8px; color:#d4ece9; font-weight:600; font-size:13px; }
+    .btn:hover { border-color:var(--accent); color:var(--accent); }
+    .wrap { max-width:1160px; margin:24px auto; padding:0 20px; }
+    .filters { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:20px; background:var(--panel); padding:14px 16px; border:1px solid var(--line); border-radius:14px; }
+    select { background:#071116; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 12px; font-size:13px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:20px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .label { font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+    .val { font-size:24px; font-weight:800; margin-top:6px; color:var(--accent); }
+    .grid2 { display:grid; grid-template-columns:1.3fr .7fr; gap:18px; margin-bottom:20px; }
+    h2 { margin:0 0 14px; font-size:16px; }
+    .bar-row { margin-bottom:12px; }
+    .bar-head { display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; }
+    .bar-track { height:10px; border-radius:999px; background:#152c36; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,var(--accent),var(--blue)); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); }
+    th { font-size:11.5px; text-transform:uppercase; color:var(--muted); }
+    .pill { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(67,224,193,.12); color:var(--accent); }
+    @media (max-width:800px) { .grid2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <a class="btn" href="../../#projetos">← Voltar ao Portfólio</a>
+      <strong>Análise de Vendas · Dados Reais (`vendas.csv`)</strong>
+    </div>
+    <a class="btn" href="https://github.com/Marcos-d2/analise-vendas-python-sql" target="_blank" rel="noreferrer">Ver código no GitHub ↗</a>
+  </header>
+
+  <div class="wrap">
+    <div class="filters">
+      <strong style="color:#43e0c1">Filtros Interativos:</strong>
+      <label>Região:
+        <select id="regionFilter">
+          <option value="ALL">Todas as Regiões</option>
+          <option value="Sul">Sul</option>
+          <option value="Sudeste">Sudeste</option>
+          <option value="Nordeste">Nordeste</option>
+          <option value="Centro-Oeste">Centro-Oeste</option>
+          <option value="Norte">Norte</option>
+        </select>
+      </label>
+      <label>Canal:
+        <select id="channelFilter">
+          <option value="ALL">Todos os Canais</option>
+          <option value="Online">Online</option>
+          <option value="Loja">Loja Física</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="kpis">
+      <div class="card"><div class="label">Faturamento Total</div><div class="val" id="kpiRevenue">R$ 0</div></div>
+      <div class="card"><div class="label">Total de Pedidos</div><div class="val" id="kpiOrders" style="color:var(--blue)">0</div></div>
+      <div class="card"><div class="label">Ticket Médio</div><div class="val" id="kpiTicket" style="color:var(--amber)">R$ 0</div></div>
+      <div class="card"><div class="label">Unidades Vendidas</div><div class="val" id="kpiUnits" style="color:#a78bfa">0</div></div>
+    </div>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Faturamento por Mês (2026)</h2>
+        <div id="monthlyChart"></div>
+      </section>
+      <section class="card">
+        <h2>Ranking de Produtos</h2>
+        <div id="productBars"></div>
+      </section>
+    </div>
+
+    <section class="card" style="overflow-x:auto">
+      <h2>Base Analítica de Pedidos</h2>
+      <table>
+        <thead><tr><th>Data</th><th>Cliente</th><th>Região</th><th>Produto</th><th>Canal</th><th>Qtd</th><th>Faturamento</th></tr></thead>
+        <tbody id="salesBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const SALES = [
+      { data:'2026-01-03', cliente:'Ana', regiao:'Sul', produto:'Notebook', qtd:1, canal:'Online', fat:3500 },
+      { data:'2026-01-05', cliente:'Bruno', regiao:'Sudeste', produto:'Mouse', qtd:3, canal:'Loja', fat:240 },
+      { data:'2026-01-08', cliente:'Carla', regiao:'Sul', produto:'Monitor', qtd:2, canal:'Online', fat:1900 },
+      { data:'2026-01-12', cliente:'Diego', regiao:'Nordeste', produto:'Teclado', qtd:2, canal:'Loja', fat:300 },
+      { data:'2026-01-18', cliente:'Elisa', regiao:'Sudeste', produto:'Notebook', qtd:1, canal:'Online', fat:3700 },
+      { data:'2026-02-02', cliente:'Felipe', regiao:'Centro-Oeste', produto:'Headset', qtd:2, canal:'Online', fat:440 },
+      { data:'2026-02-06', cliente:'Giovana', regiao:'Sul', produto:'Mouse', qtd:5, canal:'Loja', fat:375 },
+      { data:'2026-02-11', cliente:'Heitor', regiao:'Norte', produto:'Monitor', qtd:1, canal:'Online', fat:990 },
+      { data:'2026-02-19', cliente:'Isabela', regiao:'Sudeste', produto:'Teclado', qtd:4, canal:'Loja', fat:580 },
+      { data:'2026-02-24', cliente:'João', regiao:'Sul', produto:'Notebook', qtd:1, canal:'Online', fat:3600 },
+      { data:'2026-03-01', cliente:'Karen', regiao:'Nordeste', produto:'Monitor', qtd:2, canal:'Loja', fat:1840 },
+      { data:'2026-03-04', cliente:'Lucas', regiao:'Sudeste', produto:'Mouse', qtd:4, canal:'Online', fat:328 },
+      { data:'2026-03-09', cliente:'Marina', regiao:'Sul', produto:'Headset', qtd:3, canal:'Online', fat:630 },
+      { data:'2026-03-14', cliente:'Nicolas', regiao:'Centro-Oeste', produto:'Notebook', qtd:1, canal:'Loja', fat:3550 },
+      { data:'2026-03-21', cliente:'Olivia', regiao:'Sudeste', produto:'Teclado', qtd:3, canal:'Online', fat:465 },
+      { data:'2026-04-02', cliente:'Paulo', regiao:'Sul', produto:'Monitor', qtd:2, canal:'Online', fat:1940 },
+      { data:'2026-04-07', cliente:'Queila', regiao:'Norte', produto:'Mouse', qtd:6, canal:'Loja', fat:468 },
+      { data:'2026-04-12', cliente:'Rafael', regiao:'Nordeste', produto:'Notebook', qtd:1, canal:'Online', fat:3800 },
+      { data:'2026-04-18', cliente:'Sofia', regiao:'Sudeste', produto:'Headset', qtd:2, canal:'Loja', fat:460 },
+      { data:'2026-04-25', cliente:'Tiago', regiao:'Sul', produto:'Teclado', qtd:5, canal:'Online', fat:740 },
+      { data:'2026-05-03', cliente:'Ursula', regiao:'Sudeste', produto:'Notebook', qtd:2, canal:'Online', fat:7300 },
+      { data:'2026-05-08', cliente:'Vitor', regiao:'Centro-Oeste', produto:'Monitor', qtd:1, canal:'Loja', fat:1020 },
+      { data:'2026-05-13', cliente:'Wesley', regiao:'Sul', produto:'Mouse', qtd:8, canal:'Online', fat:632 },
+      { data:'2026-05-20', cliente:'Yasmin', regiao:'Nordeste', produto:'Headset', qtd:3, canal:'Online', fat:675 },
+      { data:'2026-05-27', cliente:'Zeca', regiao:'Sudeste', produto:'Teclado', qtd:4, canal:'Loja', fat:608 },
+      { data:'2026-06-02', cliente:'Alice', regiao:'Sul', produto:'Notebook', qtd:1, canal:'Online', fat:3900 },
+      { data:'2026-06-09', cliente:'Breno', regiao:'Norte', produto:'Monitor', qtd:2, canal:'Online', fat:1960 },
+      { data:'2026-06-15', cliente:'Cecilia', regiao:'Sudeste', produto:'Mouse', qtd:5, canal:'Loja', fat:425 },
+      { data:'2026-06-21', cliente:'Davi', regiao:'Nordeste', produto:'Teclado', qtd:3, canal:'Online', fat:480 },
+      { data:'2026-06-28', cliente:'Estela', regiao:'Sul', produto:'Headset', qtd:4, canal:'Online', fat:940 }
+    ];
+
+    const brl = v => new Intl.NumberFormat('pt-BR', { style:'currency', currency:'BRL' }).format(v);
+    const regionEl = document.getElementById('regionFilter');
+    const channelEl = document.getElementById('channelFilter');
+
+    function render() {
+      const reg = regionEl.value;
+      const ch = channelEl.value;
+      const rows = SALES.filter(r => (reg === 'ALL' || r.regiao === reg) && (ch === 'ALL' || r.canal === ch));
+
+      const revenue = rows.reduce((s, r) => s + r.fat, 0);
+      const units = rows.reduce((s, r) => s + r.qtd, 0);
+      const ticket = rows.length ? revenue / rows.length : 0;
+
+      document.getElementById('kpiRevenue').textContent = brl(revenue);
+      document.getElementById('kpiOrders').textContent = rows.length;
+      document.getElementById('kpiTicket').textContent = brl(ticket);
+      document.getElementById('kpiUnits').textContent = units;
+
+      const byMonth = {};
+      rows.forEach(r => { const m = r.data.slice(0, 7); byMonth[m] = (byMonth[m] || 0) + r.fat; });
+      const months = Object.keys(byMonth).sort();
+      const maxM = Math.max(...Object.values(byMonth), 1);
+      document.getElementById('monthlyChart').innerHTML = months.length ? months.map(m => {
+        const pct = (byMonth[m] / maxM) * 100;
+        return `<div class="bar-row"><div class="bar-head"><span>${m}</span><strong>${brl(byMonth[m])}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%"></div></div></div>`;
+      }).join('') : '<p style="color:#9eb5b8">Sem registros para este filtro.</p>';
+
+      const byProd = {};
+      rows.forEach(r => { byProd[r.produto] = (byProd[r.produto] || 0) + r.fat; });
+      const prods = Object.entries(byProd).sort((a, b) => b[1] - a[1]);
+      const maxP = prods[0]?.[1] || 1;
+      document.getElementById('productBars').innerHTML = prods.map(([p, v]) =>
+        `<div class="bar-row"><div class="bar-head"><span>${p}</span><strong>${brl(v)}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${((v / maxP) * 100).toFixed(1)}%"></div></div></div>`
+      ).join('');
+
+      document.getElementById('salesBody').innerHTML = rows.map(r =>
+        `<tr><td>${r.data.split('-').reverse().join('/')}</td><td>${r.cliente}</td><td>${r.regiao}</td><td><strong>${r.produto}</strong></td><td><span class="pill">${r.canal}</span></td><td>${r.qtd}</td><td>${brl(r.fat)}</td></tr>`
+      ).join('');
+    }
+
+    regionEl.onchange = render;
+    channelEl.onchange = render;
+    render();
+  </script>
+</body>
+</html>
