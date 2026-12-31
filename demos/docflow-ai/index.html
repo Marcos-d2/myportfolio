@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DocFlow AI Automation — Sandbox LGPD &amp; Triagem Inteligente</title>
+  <style>
+    :root { --bg:#090d16; --panel:#0f172a; --line:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#43e0c1; --purple:#818cf8; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.6 Inter, system-ui, sans-serif; background:var(--bg); color:var(--text); }
+    a { color:inherit; text-decoration:none; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 20px; background:#0b1120; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+    .btn { padding:8px 14px; border:1px solid var(--line); border-radius:9px; background:#111827; color:#e2e8f0; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .btn.primary { background:var(--accent); color:#041a18; border-color:var(--accent); }
+    .btn.amber { background:var(--amber); color:#1a1000; border-color:var(--amber); }
+    .wrap { max-width:1120px; margin:24px auto; padding:0 20px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    textarea { width:100%; min-height:130px; background:#070b14; color:#f1f5f9; border:1px solid var(--line); border-radius:10px; padding:12px; font-family:inherit; font-size:13.5px; }
+    .samples { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 14px; }
+    .chip { background:#111c33; border:1px solid var(--line); color:#cbd5e1; padding:5px 10px; border-radius:8px; font-size:12px; cursor:pointer; }
+    .chip:hover { border-color:var(--accent); color:var(--accent); }
+    .sanitized { background:#070b14; border:1px solid var(--line); border-radius:10px; padding:12px; font-family:ui-monospace,monospace; font-size:12.5px; color:#cbd5e1; margin-top:8px; }
+    .mask { background:rgba(245,158,11,.2); color:#fde68a; padding:1px 5px; border-radius:4px; font-weight:700; }
+    .kv { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+    .kv-box { background:#070b14; border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+    .kv-label { font-size:11px; text-transform:uppercase; color:var(--muted); }
+    .kv-val { font-size:14px; font-weight:800; margin-top:3px; color:var(--accent); }
+    .step { display:flex; justify-content:space-between; gap:10px; padding:8px 10px; border-bottom:1px solid var(--line); font-size:12.5px; }
+    .badge { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800; }
+    .ok { background:#064e3b; color:#6ee7b7; }
+    .paused { background:#78350f; color:#fde68a; }
+    @media (max-width:860px) { .wrap { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <a class="btn" href="../../#projetos">← Voltar ao Portfólio</a>
+      <strong>DocFlow AI Automation · Sandbox de Workflows &amp; LGPD</strong>
+    </div>
+    <a class="btn" href="https://github.com/Marcos-d2/docflow-ai-automation" target="_blank" rel="noreferrer">Código no GitHub ↗</a>
+  </header>
+
+  <div class="wrap">
+    <section class="card">
+      <h2 style="margin:0 0 6px;font-size:17px">1. Entrada de Documento ou Chamado</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:12.5px">Teste a sanitização automática LGPD (CPF, e-mail, telefone), classificação IA e aprovação humana.</p>
+
+      <div class="samples">
+        <button class="chip" type="button" data-idx="0">Incidente Crítico Sienge/VPN</button>
+        <button class="chip" type="button" data-idx="1">Boleto &amp; NF Financeiro</button>
+        <button class="chip" type="button" data-idx="2">Onboarding RH</button>
+      </div>
+
+      <textarea id="docInput"></textarea>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end">
+        <button class="btn primary" id="runBtn" type="button">Executar Workflow Completo ▶</button>
+      </div>
+
+      <div style="margin-top:18px">
+        <strong style="font-size:12.5px;color:#fbbf24">Texto Sanitizado (Mascaramento LGPD):</strong>
+        <div class="sanitized" id="sanitizedBox"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:17px">2. Resultado da Triagem &amp; Auditoria</h2>
+        <span id="runStatusBadge" class="badge paused">AWAITING_APPROVAL</span>
+      </div>
+
+      <div class="kv">
+        <div class="kv-box"><div class="kv-label">Departamento</div><div class="kv-val" id="outDept">-</div></div>
+        <div class="kv-box"><div class="kv-label">Prioridade</div><div class="kv-val" id="outPri">-</div></div>
+        <div class="kv-box"><div class="kv-label">Fila Roteada</div><div class="kv-val" id="outQueue" style="font-size:12.5px;color:#818cf8">-</div></div>
+        <div class="kv-box"><div class="kv-label">PII Mascarados / Confiança</div><div class="kv-val" id="outConf" style="color:#fbbf24">-</div></div>
+      </div>
+
+      <div id="approvalBar" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span style="font-size:12.5px;color:#fde68a"><strong>Human-in-the-Loop:</strong> caso crítico aguardando revisão.</span>
+        <button class="btn amber" id="approveBtn" type="button">Aprovar e Despachar ✓</button>
+      </div>
+
+      <h3 style="margin:18px 0 8px;font-size:13px;text-transform:uppercase;color:var(--muted)">Trilha de Auditoria (step_logs)</h3>
+      <div id="stepsLog"></div>
+    </section>
+  </div>
+
+  <script>
+    const SAMPLES = [
+      'URGENTE: ERP Sienge e servidor VPN fora do ar para joao.silva@empresa.com (CPF 123.456.789-00, fone (51) 98440-1234). Referência INC-2040.',
+      'Solicito segunda via do boleto e nota fiscal NF-88912 no valor de R$ 2.450,00 para pagamento via PIX. Contato: financeiro@cliente.com.br.',
+      'Novo colaborador iniciando onboarding na próxima segunda-feira. Favor liberar folha, admissão e benefícios no RH.'
+    ];
+
+    const DEPTS = {
+      suporte_ti: { kw:['vpn','sienge','erp','servidor','senha','rede','disco','sistema','erro','acesso'], q:'queue.ti.service-desk' },
+      financeiro: { kw:['boleto','nota fiscal','fatura','reembolso','pagamento','pix','estorno','nf-'], q:'queue.finance.contas' },
+      comercial: { kw:['proposta','orçamento','contrato','cliente','desconto','venda'], q:'queue.sales.crm' },
+      rh: { kw:['admissão','férias','onboarding','holerite','benefício','folha','colaborador'], q:'queue.hr.pessoas' }
+    };
+
+    const inputEl = document.getElementById('docInput');
+    let currentSteps = [];
+
+    function runWorkflow() {
+      const raw = inputEl.value.trim();
+      if (!raw) return;
+
+      let pii = 0;
+      const sanitized = raw
+        .replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, () => { pii++; return '[EMAIL_REDACTED]'; })
+        .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, () => { pii++; return '[CPF_REDACTED]'; })
+        .replace(/(?:\+55\s?)?(?:\(?\d{2}\)?\s?)(?:9?\d{4}-?\d{4})\b/g, () => { pii++; return '[PHONE_REDACTED]'; });
+
+      const low = sanitized.toLowerCase();
+      let dept = 'operacoes', best = 0, queue = 'queue.ops.processos';
+      for (const [k, cfg] of Object.entries(DEPTS)) {
+        const score = cfg.kw.filter(w => low.includes(w)).length;
+        if (score > best) { best = score; dept = k; queue = cfg.q; }
+      }
+
+      const critical = ['parado','urgente','fora do ar','crítico','bloqueado'].some(w => low.includes(w));
+      const high = ['falha','erro','atraso','estorno'].some(w => low.includes(w));
+      const pri = critical ? 'critical' : high ? 'high' : best >= 2 ? 'medium' : 'low';
+      const conf = Math.min(0.96, 0.55 + best * 0.12).toFixed(2);
+      const paused = pri === 'critical' || Number(conf) < 0.68;
+
+      document.getElementById('sanitizedBox').innerHTML = sanitized
+        .replace(/\[(EMAIL|CPF|PHONE)_REDACTED\]/g, m => `<span class="mask">${m}</span>`);
+      document.getElementById('outDept').textContent = dept;
+      document.getElementById('outPri').textContent = pri.toUpperCase();
+      document.getElementById('outQueue').textContent = queue;
+      document.getElementById('outConf').textContent = `${pii} PII · ${Math.round(Number(conf) * 100)}%`;
+
+      const badge = document.getElementById('runStatusBadge');
+      badge.className = 'badge ' + (paused ? 'paused' : 'ok');
+      badge.textContent = paused ? 'AWAITING_APPROVAL' : 'COMPLETED';
+      document.getElementById('approvalBar').style.display = paused ? 'flex' : 'none';
+
+      currentSteps = [
+        { name:'1. redact_pii_lgpd', status:'ok', detail:`${pii} dados sensíveis mascarados` },
+        { name:'2. classify_document', status:'ok', detail:`dept=${dept} priority=${pri} conf=${conf}` },
+        { name:'3. route_department', status:'ok', detail:`Roteado para ${queue}` },
+        { name:'4. human_review_gate', status: paused ? 'paused' : 'ok', detail: paused ? 'Pausado para aprovação humana' : 'Auto-aprovado' }
+      ];
+      renderSteps();
+    }
+
+    function renderSteps() {
+      document.getElementById('stepsLog').innerHTML = currentSteps.map(s =>
+        `<div class="step"><div><strong>${s.name}</strong><div style="color:#94a3b8;font-size:11.5px">${s.detail}</div></div><span class="badge ${s.status}">${s.status.toUpperCase()}</span></div>`
+      ).join('');
+    }
+
+    document.getElementById('approveBtn').onclick = () => {
+      document.getElementById('approvalBar').style.display = 'none';
+      const badge = document.getElementById('runStatusBadge');
+      badge.className = 'badge ok';
+      badge.textContent = 'COMPLETED';
+      currentSteps.push({ name:'5. human_approval_resumed', status:'ok', detail:'Aprovado e despachado por marcos.filipi@ti' });
+      renderSteps();
+    };
+
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.onclick = () => { inputEl.value = SAMPLES[Number(btn.dataset.idx)]; runWorkflow(); };
+    });
+
+    document.getElementById('runBtn').onclick = runWorkflow;
+    inputEl.value = SAMPLES[0];
+    runWorkflow();
+  </script>
+</body>
+</html>

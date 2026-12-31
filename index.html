@@ -590,13 +590,111 @@
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por área">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos (4)</button>
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos (7)</button>
+          <button class="filter-btn" data-filter="ti" role="tab" aria-selected="false">TI, Suporte &amp; Automação</button>
           <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack &amp; APIs</button>
           <button class="filter-btn" data-filter="data" role="tab" aria-selected="false">Dados, ETL &amp; SQL</button>
         </div>
 
         <div class="grid2" id="projectGrid">
           <!-- Projeto 1 -->
+          <article class="card project" data-category="ti">
+            <div class="project-thumb">
+              <img src="./assets/preview-helpdesk.svg" alt="Preview do HelpDesk Hub Service Desk TI" loading="lazy" />
+              <div class="thumb-overlay">
+                <a class="btn sm primary" href="./demos/helpdesk-hub/">Demo</a>
+                <a class="btn sm blue" href="https://github.com/Marcos-d2/helpdesk-hub" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">Service Desk · TI</span>
+                <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+              </div>
+              <h3>HelpDesk Hub</h3>
+              <p>
+                Plataforma de Service Desk TI (N1/N2) com motor automático de SLA por prioridade, escalonamento,
+                histórico técnico, exportação CSV e Base de Conhecimento (Runbooks de VPN, Sienge, Windows e BI).
+              </p>
+              <div class="tags">
+                <span class="tag">React 19</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">SLA Engine</span>
+                <span class="tag">Vitest</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn sm primary" href="./demos/helpdesk-hub/">Abrir Demo ao Vivo ↗</a>
+                <a class="btn sm" href="https://github.com/Marcos-d2/helpdesk-hub" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projeto 2 -->
+          <article class="card project" data-category="ti">
+            <div class="project-thumb">
+              <img src="./assets/preview-sysguard.svg" alt="Preview do SysGuard Monitor Status Page" loading="lazy" />
+              <div class="thumb-overlay">
+                <a class="btn sm primary" href="./demos/sysguard-monitor/">Demo</a>
+                <a class="btn sm blue" href="https://github.com/Marcos-d2/sysguard-monitor" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill blue">Infraestrutura · Python</span>
+                <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+              </div>
+              <h3>SysGuard Monitor</h3>
+              <p>
+                CLI em Python para monitoramento HTTP/TCP, diagnóstico local (CPU, RAM e disco), histórico de
+                disponibilidade em SQLite com abertura automática de incidentes e Status Page HTML autocontida.
+              </p>
+              <div class="tags">
+                <span class="tag">Python 3.12</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">HTTP / TCP</span>
+                <span class="tag">Pytest</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn sm primary" href="./demos/sysguard-monitor/">Testar Status Page ↗</a>
+                <a class="btn sm" href="https://github.com/Marcos-d2/sysguard-monitor" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projeto 3 -->
+          <article class="card project" data-category="ti">
+            <div class="project-thumb">
+              <img src="./assets/preview-docflow.svg" alt="Preview do DocFlow AI Automation" loading="lazy" />
+              <div class="thumb-overlay">
+                <a class="btn sm primary" href="./demos/docflow-ai/">Demo</a>
+                <a class="btn sm blue" href="https://github.com/Marcos-d2/docflow-ai-automation" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">Automação · IA &amp; LGPD</span>
+                <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+              </div>
+              <h3>DocFlow AI Automation</h3>
+              <p>
+                Motor de workflows e triagem inteligente de documentos/chamados com mascaramento automático LGPD
+                (CPF, e-mail, telefone), roteamento por fila, gate de aprovação humana e auditoria em SQLite.
+              </p>
+              <div class="tags">
+                <span class="tag">Node.js 22</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Zod</span>
+                <span class="tag">LGPD</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn sm primary" href="./demos/docflow-ai/">Testar Sandbox IA ↗</a>
+                <a class="btn sm" href="https://github.com/Marcos-d2/docflow-ai-automation" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projeto 4 -->
           <article class="card project" data-category="fullstack">
             <div class="project-thumb">
               <img src="./assets/preview-finflow.svg" alt="Preview do FinFlow Dashboard" loading="lazy" />
@@ -628,7 +726,7 @@
             </div>
           </article>
 
-          <!-- Projeto 2 -->
+          <!-- Projeto 5 -->
           <article class="card project" data-category="fullstack">
             <div class="project-thumb">
               <img src="./assets/preview-pulse.svg" alt="Preview do Pulse API Playground" loading="lazy" />
@@ -661,7 +759,7 @@
             </div>
           </article>
 
-          <!-- Projeto 3 -->
+          <!-- Projeto 6 -->
           <article class="card project" data-category="data">
             <div class="project-thumb">
               <img src="./assets/preview-retail-etl.svg" alt="Preview do Retail ETL Pipeline" loading="lazy" />
@@ -693,7 +791,7 @@
             </div>
           </article>
 
-          <!-- Projeto 4 -->
+          <!-- Projeto 7 -->
           <article class="card project" data-category="data">
             <div class="project-thumb">
               <img src="./assets/preview-vendas.svg" alt="Preview da Análise de Vendas Python SQL BI" loading="lazy" />
