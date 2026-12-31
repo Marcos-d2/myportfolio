@@ -659,13 +659,45 @@
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por área">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos (7)</button>
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos (8)</button>
           <button class="filter-btn" data-filter="ti" role="tab" aria-selected="false">TI, Suporte &amp; Automação</button>
           <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack &amp; APIs</button>
           <button class="filter-btn" data-filter="data" role="tab" aria-selected="false">Dados, ETL &amp; SQL</button>
         </div>
 
         <div class="grid2" id="projectGrid">
+          <!-- Projeto 0 (Destaque Automação) -->
+          <article class="card project" data-category="ti">
+            <div class="project-thumb">
+              <img src="./assets/preview-docpulse.svg" alt="Preview do DocPulse Automation" loading="lazy" />
+              <div class="thumb-overlay">
+                <a class="btn sm primary" href="./demos/docpulse/">Demo</a>
+                <a class="btn sm blue" href="https://github.com/Marcos-d2/docpulse-automation" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">Automação · Documentos</span>
+                <span class="ci-badge"><span class="ci-dot"></span>CI Passing</span>
+              </div>
+              <h3>DocPulse Automation</h3>
+              <p>
+                Arraste uma pasta cheia de documentos (CSV, TXT, MD, JSON, LOG) e gere na hora um dashboard interativo,
+                organização por categoria e data (<code>AAAA-MM</code>) e um novo relatório adaptado à situação.
+              </p>
+              <div class="tags">
+                <span class="tag">Python 3.12</span>
+                <span class="tag">Drag &amp; Drop Web</span>
+                <span class="tag">Dashboard</span>
+                <span class="tag">Pytest</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn sm primary" href="./demos/docpulse/">Testar com Pasta Agora ↗</a>
+                <a class="btn sm" href="https://github.com/Marcos-d2/docpulse-automation" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
           <!-- Projeto 1 -->
           <article class="card project" data-category="ti">
             <div class="project-thumb">

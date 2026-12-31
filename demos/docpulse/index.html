@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DocPulse Automation — Organizador Inteligente de Pastas &amp; Relatórios</title>
+  <style>
+    :root {
+      --bg:#071116; --panel:#0d1b22; --panel2:#11252f; --line:rgba(164,226,222,.16);
+      --text:#edf7f6; --muted:#9eb5b8; --accent:#43e0c1; --blue:#63a8ff; --amber:#f59e0b; --red:#ef4444;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.6 Inter, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+    a { color:inherit; text-decoration:none; }
+    .topbar {
+      display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+      padding:12px 20px; background:#09151b; border-bottom:1px solid var(--line);
+    }
+    .btn {
+      display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:9px;
+      border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--text);
+      font-weight:700; font-size:12.5px; cursor:pointer; transition:.15s;
+    }
+    .btn.primary { background:var(--accent); color:#041a18; border-color:var(--accent); }
+    .btn.blue { background:#3b82f6; color:#fff; border-color:#3b82f6; }
+    .btn.amber { background:var(--amber); color:#1a1000; border-color:var(--amber); }
+    .btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
+    .wrap { max-width:1180px; margin:24px auto; padding:0 20px 48px; }
+    .dropzone {
+      border:2px dashed rgba(67,224,193,.42); border-radius:20px; padding:34px 24px;
+      text-align:center; background:linear-gradient(145deg,rgba(16,35,43,.85),rgba(9,20,27,.95));
+      transition:.2s; margin-bottom:22px;
+    }
+    .dropzone.dragover { border-color:#43e0c1; background:rgba(67,224,193,.10); transform:scale(1.005); }
+    .dropzone h1 { margin:0 0 8px; font-size:24px; }
+    .dropzone p { margin:0 0 18px; color:var(--muted); max-width:680px; margin-inline:auto; }
+    .drop-actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .banner {
+      padding:16px 20px; border-radius:14px; margin-bottom:18px; border:1px solid var(--line);
+      display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+    }
+    .banner-CRITICO { background:rgba(239,68,68,.15); border-color:rgba(239,68,68,.48); }
+    .banner-ATENCAO { background:rgba(245,158,11,.15); border-color:rgba(245,158,11,.48); }
+    .banner-NORMAL { background:rgba(16,185,129,.15); border-color:rgba(16,185,129,.48); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:18px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:18px; }
+    .k { font-size:11px; text-transform:uppercase; color:var(--muted); letter-spacing:.05em; }
+    .v { font-size:24px; font-weight:800; margin-top:6px; color:var(--accent); }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .bar-row { margin-bottom:10px; }
+    .bar-head { display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; }
+    .track { height:9px; background:#142a34; border-radius:999px; overflow:hidden; }
+    .fill { height:100%; background:var(--accent); border-radius:999px; }
+    .fill.blue { background:var(--blue); }
+    .filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+    input, select {
+      background:#071116; color:var(--text); border:1px solid var(--line);
+      border-radius:8px; padding:7px 10px; font-size:13px;
+    }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-size:11px; text-transform:uppercase; }
+    .pill { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+    .p-CRITICO { background:#7f1d1d; color:#fecaca; }
+    .p-ATENCAO { background:#78350f; color:#fde68a; }
+    .p-NORMAL { background:#064e3b; color:#6ee7b7; }
+    .tree {
+      background:#060d12; border:1px solid var(--line); border-radius:10px; padding:14px;
+      font-family:ui-monospace,monospace; font-size:12.5px; color:#b8ebe0; max-height:260px; overflow:auto;
+    }
+    pre.report {
+      background:#060d12; border:1px solid var(--line); border-radius:10px; padding:16px;
+      white-space:pre-wrap; font-size:12.5px; color:#d8efec; max-height:420px; overflow:auto; margin:0;
+    }
+    @media (max-width:860px) { .grid2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <a class="btn" id="backPortfolioLink" href="../../#projetos">← Voltar ao Portfólio</a>
+      <strong>DocPulse Automation · Organizador de Pastas &amp; Relatórios por Situação</strong>
+    </div>
+    <a class="btn" href="https://github.com/Marcos-d2/docpulse-automation" target="_blank" rel="noreferrer">Código Python + Web no GitHub ↗</a>
+  </header>
+
+  <div class="wrap">
+    <section class="dropzone" id="dropzone">
+      <h1>Arraste uma pasta cheia de documentos aqui</h1>
+      <p>
+        Envie arquivos <code>.csv</code>, <code>.txt</code>, <code>.md</code>, <code>.json</code>, <code>.log</code> ou
+        qualquer pasta do computador. Tudo roda <strong>100% local no navegador</strong>: classifica por categoria,
+        separa os relatórios por data (<code>AAAA-MM</code>), monta o dashboard e gera um <strong>novo relatório pela situação</strong>.
+      </p>
+      <div class="drop-actions">
+        <label class="btn primary">
+          Selecionar Pasta Inteira
+          <input id="folderInput" type="file" webkitdirectory multiple hidden />
+        </label>
+        <label class="btn blue">
+          Selecionar Arquivos
+          <input id="filesInput" type="file" multiple hidden />
+        </label>
+        <button class="btn amber" id="loadSampleBtn" type="button">Carregar Pasta de Exemplo (10 Documentos)</button>
+      </div>
+    </section>
+
+    <div id="resultsRoot" style="display:none">
+      <div id="situationBanner" class="banner"></div>
+
+      <div class="kpis">
+        <div class="card" style="margin:0"><div class="k">Documentos Processados</div><div class="v" id="kTotal">0</div></div>
+        <div class="card" style="margin:0"><div class="k">Críticos / Atenção</div><div class="v" id="kAlerts" style="color:#fbbf24">0 / 0</div></div>
+        <div class="card" style="margin:0"><div class="k">Volume Financeiro Extraído</div><div class="v" id="kMoney" style="color:#63a8ff">R$ 0,00</div></div>
+        <div class="card" style="margin:0"><div class="k">Categorias · Períodos</div><div class="v" id="kGroups">0 · 0</div></div>
+      </div>
+
+      <div class="grid2">
+        <section class="card">
+          <h2 style="margin:0 0 12px;font-size:16px">Organização por Categoria</h2>
+          <div id="catBars"></div>
+        </section>
+        <section class="card">
+          <h2 style="margin:0 0 12px;font-size:16px">Relatórios Separados por Data (AAAA-MM)</h2>
+          <div id="dateBars"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2 style="margin:0 0 10px;font-size:16px">Estrutura de Pastas Organizadas (Categoria / Data)</h2>
+        <div class="tree" id="folderTree"></div>
+      </section>
+
+      <section class="card" style="overflow-x:auto">
+        <h2 style="margin:0 0 12px;font-size:16px">Catálogo Inteligente de Documentos</h2>
+        <div class="filters">
+          <input id="q" type="search" placeholder="Buscar arquivo, sinal ou resumo..." />
+          <select id="fCat"><option value="ALL">Todas categorias</option></select>
+          <select id="fPer"><option value="ALL">Todas datas</option></select>
+          <select id="fSit">
+            <option value="ALL">Todas situações</option>
+            <option value="CRITICO">Crítico</option>
+            <option value="ATENCAO">Atenção</option>
+            <option value="NORMAL">Normal</option>
+          </select>
+        </div>
+        <table>
+          <thead><tr><th>Data</th><th>Arquivo</th><th>Categoria</th><th>Situação</th><th>Valor</th><th>Resumo</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <div>
+            <h2 style="margin:0;font-size:16px">Novo Relatório Gerado de Acordo com a Situação</h2>
+            <span style="font-size:12px;color:var(--muted)">Consolidado automaticamente a partir da pasta analisada</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary" id="dlMdBtn" type="button">Baixar Relatório (.md) ↓</button>
+            <button class="btn blue" id="dlHtmlBtn" type="button">Baixar Relatório (.html) ↓</button>
+            <button class="btn" id="printBtn" type="button">Imprimir / Salvar PDF</button>
+          </div>
+        </div>
+        <pre class="report" id="reportPreview"></pre>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORY_RULES = {
+      Financeiro: ['financeiro','fatura','boleto','nota fiscal','nf-','pagamento','receita','despesa','fluxo','caixa','orçamento','orcamento','dre','reembolso','custo','pix','cobrança','cobranca'],
+      TI_Suporte: ['suporte','chamado','incident','inc-','vpn','servidor','rede','sienge','erp','sistema','sla','backup','firewall','acesso','erro','log','odbc','hardware','helpdesk'],
+      Operacoes: ['operação','operacao','produção','producao','cnc','turno','manutenção','manutencao','estoque','logística','logistica','entrega','obra','medição','medicao','cronograma','pmo','qualidade'],
+      Comercial: ['vendas','venda','cliente','proposta','contrato','comercial','pipeline','meta','faturamento','pedido','lead','crm'],
+      RH_Pessoas: ['rh','colaborador','folha','férias','ferias','admissão','admissao','onboarding','treinamento','ponto','benefício','beneficio']
+    };
+    const CRITICAL_TERMS = ['crítico','critico','urgente','vencido','atrasado','fora do ar','indisponível','indisponivel','falha grave','estourado','bloqueado','parado','emergência','erro crítico'];
+    const ATTENTION_TERMS = ['pendente','atenção','atencao','aguardando','revisar','risco','alerta','degradado','atraso','verificar','incompleto','warning'];
+    const TEXT_EXTS = new Set(['.txt','.md','.csv','.json','.log','.html','.xml','.tsv']);
+
+    const SAMPLE_DOCS = [
+      { name:'2026-10-12_fatura_fornecedor_alpha.txt', content:'Relatório Financeiro — NF-4410 Fornecedor Alpha. Valor total: R$ 14.850,00. Status: Pagamento concluído via PIX.' },
+      { name:'2026-10-20_vendas_outubro.csv', content:'data,cliente,produto,valor\n2026-10-05,Empresa Sul,Licença ERP,8500.00\n2026-10-14,Construtora Beta,Consultoria BI,6200.00' },
+      { name:'2026-11-04_chamado_sienge_critico.log', content:'[2026-11-04] INC-9021 URGENTE: Erro crítico no módulo de medições do ERP Sienge. Usuários bloqueados com falha grave de permissão. SLA estourado.' },
+      { name:'2026-11-11_relatorio_producao_cnc.txt', content:'Relatório de Operações Industriais — Turno Manhã (11/11/2026). Linha CNC operando normalmente, qualidade 99,4% dentro da meta.' },
+      { name:'2026-11-19_boletos_pendentes_novembro.md', content:'# Financeiro — Boletos em Aberto (2026-11-19)\nAtenção: 2 boletos aguardando aprovação do gestor no valor de R$ 9.420,50. Status: pendente revisão.' },
+      { name:'2026-11-26_onboarding_rh.txt', content:'RH Pessoas — Admissão de 3 colaboradores em 26/11/2026. Treinamento concluído e folha cadastrada corretamente.' },
+      { name:'2026-12-03_incidente_vpn_rede.txt', content:'Suporte TI — 03/12/2026. Alerta: VPN corporativa degradada com latência acima do padrão. Verificar DNS.' },
+      { name:'2026-12-10_faturamento_comercial_dez.csv', content:'data,cliente,contrato,valor\n2026-12-02,Grupo Delta,Renovação Anual,22400.00\n2026-12-09,Tech RS,Implantação BI,11900.00' },
+      { name:'2026-12-18_cobranca_vencida_urgente.txt', content:'Financeiro — Alerta de Cobrança Vencida em 18/12/2026. Fatura NF-9912 no valor de R$ 18.300,00 está atrasado e com serviço bloqueado.' },
+      { name:'2026-12-22_medicao_obra_pmo.json', content:'{"data":"2026-12-22","area":"Operacoes PMO","status":"concluido","progresso_pct":94,"observacao":"Cronograma em dia"}' }
+    ];
+
+    let allRecords = [];
+    let currentReportMd = '';
+    const brl = v => new Intl.NumberFormat('pt-BR', { style:'currency', currency:'BRL' }).format(v);
+
+    function extractDate(name, text, lastModified) {
+      const src = name + ' ' + text.slice(0, 2500);
+      const iso = src.match(/(?<!\d)(20\d{2})[-_/](0[1-9]|1[0-2])[-_/](0[1-9]|[12]\d|3[01])(?!\d)/);
+      if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+      const br = src.match(/(?<!\d)(0[1-9]|[12]\d|3[01])[/-](0[1-9]|1[0-2])[/-](20\d{2})(?!\d)/);
+      if (br) return `${br[3]}-${br[2]}-${br[1]}`;
+      return new Date(lastModified || Date.now()).toISOString().slice(0, 10);
+    }
+
+    function classifyCategory(name, text) {
+      const hay = (name + ' ' + text.slice(0, 4000)).toLowerCase();
+      let best = 'Relatorios_Gerais', bestScore = 0;
+      for (const [cat, terms] of Object.entries(CATEGORY_RULES)) {
+        const s = terms.filter(t => hay.includes(t)).length;
+        if (s > bestScore) { bestScore = s; best = cat; }
+      }
+      return best;
+    }
+
+    function detectSituation(name, text) {
+      const hay = (name + ' ' + text.slice(0, 6000)).toLowerCase();
+      const crit = [...new Set(CRITICAL_TERMS.filter(t => hay.includes(t)))];
+      if (crit.length) return { situation:'CRITICO', signals:crit };
+      const att = [...new Set(ATTENTION_TERMS.filter(t => hay.includes(t)))];
+      if (att.length) return { situation:'ATENCAO', signals:att };
+      return { situation:'NORMAL', signals:[] };
+    }
+
+    function extractMoney(text, ext) {
+      let total = 0;
+      const matches = text.matchAll(/R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{2})|\d+(?:,\d{2})?)/g);
+      for (const m of matches) {
+        const num = parseFloat(m[1].replace(/\./g, '').replace(',', '.'));
+        if (!Number.isNaN(num)) total += num;
+      }
+      if (total === 0 && ext === '.csv') {
+        const lines = text.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length > 1) {
+          const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+          const idx = headers.findIndex(h => ['valor','faturamento','receita','custo','total','amount'].includes(h));
+          if (idx >= 0) {
+            for (let i = 1; i < lines.length; i++) {
+              const cells = lines[i].split(',');
+              const raw = (cells[idx] || '').replace('R$','').trim().replace(',', '.');
+              const num = parseFloat(raw);
+              if (!Number.isNaN(num)) total += num;
+            }
+          }
+        }
+      }
+      return Number(total.toFixed(2));
+    }
+
+    function analyzeItem(name, text, lastModified) {
+      const dot = name.lastIndexOf('.');
+      const ext = dot >= 0 ? name.slice(dot).toLowerCase() : '.bin';
+      const reportDate = extractDate(name, text, lastModified);
+      const category = classifyCategory(name, text);
+      const { situation, signals } = detectSituation(name, text);
+      const money = extractMoney(text, ext);
+      const clean = text.replace(/\s+/g, ' ').trim();
+      const summary = clean
+        ? (clean.length > 130 ? clean.slice(0, 130) + '...' : clean)
+        : `Arquivo (${ext}) classificado pelo nome e metadados.`;
+      return {
+        filename: name, extension: ext, category, reportDate, period: reportDate.slice(0, 7),
+        situation, signals, money, summary
+      };
+    }
+
+    function buildMarkdownReport(records) {
+      const crit = records.filter(r => r.situation === 'CRITICO');
+      const att = records.filter(r => r.situation === 'ATENCAO');
+      const level = crit.length ? 'CRITICO' : att.length ? 'ATENCAO' : 'NORMAL';
+      const title = level === 'CRITICO'
+        ? 'Relatório de Alerta Executivo & Plano de Ação Imediato'
+        : level === 'ATENCAO'
+          ? 'Relatório de Acompanhamento & Pendências Operacionais'
+          : 'Relatório Consolidado de Conformidade & Operação Saudável';
+      const headline = level === 'CRITICO'
+        ? `Identificados ${crit.length} documento(s) em situação CRÍTICA exigindo ação imediata.`
+        : level === 'ATENCAO'
+          ? `Sem alertas críticos; existem ${att.length} documento(s) em estado de ATENÇÃO/PENDENTE.`
+          : 'Todos os documentos encontram-se saudáveis e em conformidade.';
+      const totalMoney = records.reduce((s, r) => s + r.money, 0);
+
+      const lines = [
+        `# ${title}`, '',
+        `- **Situação Geral:** ${level}`,
+        `- **Data de Geração:** ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`,
+        `- **Total de Documentos:** ${records.length}`,
+        `- **Volume Financeiro Identificado:** ${brl(totalMoney)}`, '',
+        `> **Diagnóstico Automático:** ${headline}`, ''
+      ];
+      if (crit.length) {
+        lines.push('## 1. Ações Imediatas (Críticos)', '');
+        crit.forEach(d => lines.push(`- [${d.category} · ${d.reportDate}] ${d.filename} — Sinais: ${d.signals.join(', ')}`));
+        lines.push('');
+      }
+      if (att.length) {
+        lines.push('## 2. Pontos de Atenção & Pendências', '');
+        att.forEach(d => lines.push(`- [${d.category} · ${d.reportDate}] ${d.filename} — Sinais: ${d.signals.join(', ')}`));
+        lines.push('');
+      }
+      lines.push('## Relatórios Separados por Data (AAAA-MM)', '');
+      const byPeriod = {};
+      records.forEach(r => { (byPeriod[r.period] ||= []).push(r); });
+      Object.keys(byPeriod).sort().reverse().forEach(p => {
+        const docs = byPeriod[p];
+        const sum = docs.reduce((s, d) => s + d.money, 0);
+        lines.push(`### Período ${p} (${docs.length} arquivos · ${brl(sum)})`);
+        docs.forEach(d => lines.push(`- ${d.reportDate} · [${d.situation}] ${d.category} — ${d.filename}`));
+        lines.push('');
+      });
+      return { level, title, headline, markdown: lines.join('\n') };
+    }
+
+    function renderAll(records) {
+      allRecords = records.sort((a, b) => b.reportDate.localeCompare(a.reportDate));
+      document.getElementById('resultsRoot').style.display = 'block';
+
+      const rep = buildMarkdownReport(allRecords);
+      currentReportMd = rep.markdown;
+      document.getElementById('reportPreview').textContent = currentReportMd;
+
+      const banner = document.getElementById('situationBanner');
+      banner.className = `banner banner-${rep.level}`;
+      banner.innerHTML = `<div><strong style="font-size:17px">${rep.title}</strong><div style="color:#d4ece9;font-size:13px;margin-top:4px">${rep.headline}</div></div><span class="pill p-${rep.level}">SITUAÇÃO: ${rep.level}</span>`;
+
+      const crit = allRecords.filter(r => r.situation === 'CRITICO').length;
+      const att = allRecords.filter(r => r.situation === 'ATENCAO').length;
+      const totalMoney = allRecords.reduce((s, r) => s + r.money, 0);
+
+      const byCat = {}, byPer = {};
+      allRecords.forEach(r => { byCat[r.category] = (byCat[r.category] || 0) + 1; byPer[r.period] = (byPer[r.period] || 0) + 1; });
+
+      document.getElementById('kTotal').textContent = allRecords.length;
+      document.getElementById('kAlerts').textContent = `${crit} / ${att}`;
+      document.getElementById('kMoney').textContent = brl(totalMoney);
+      document.getElementById('kGroups').textContent = `${Object.keys(byCat).length} · ${Object.keys(byPer).length}`;
+
+      const maxCat = Math.max(...Object.values(byCat), 1);
+      document.getElementById('catBars').innerHTML = Object.entries(byCat).sort((a,b) => b[1]-a[1]).map(([c,n]) =>
+        `<div class="bar-row"><div class="bar-head"><span>${c}</span><strong>${n} arq.</strong></div><div class="track"><div class="fill" style="width:${(n/maxCat*100).toFixed(1)}%"></div></div></div>`
+      ).join('');
+
+      const maxPer = Math.max(...Object.values(byPer), 1);
+      document.getElementById('dateBars').innerHTML = Object.entries(byPer).sort().map(([p,n]) =>
+        `<div class="bar-row"><div class="bar-head"><span>${p}</span><strong>${n} arq.</strong></div><div class="track"><div class="fill blue" style="width:${(n/maxPer*100).toFixed(1)}%"></div></div></div>`
+      ).join('');
+
+      // Folder tree preview
+      const tree = {};
+      allRecords.forEach(r => { ((tree[r.category] ||= {})[r.period] ||= []).push(r.filename); });
+      const treeLines = ['organizados/'];
+      Object.keys(tree).sort().forEach(cat => {
+        treeLines.push(`├── ${cat}/`);
+        Object.keys(tree[cat]).sort().reverse().forEach(per => {
+          treeLines.push(`│   ├── ${per}/`);
+          tree[cat][per].forEach(fn => treeLines.push(`│   │   └── ${fn}`));
+        });
+      });
+      document.getElementById('folderTree').innerText = treeLines.join('\n');
+
+      // Populate filters
+      const fCat = document.getElementById('fCat');
+      const fPer = document.getElementById('fPer');
+      fCat.innerHTML = '<option value="ALL">Todas categorias</option>' + Object.keys(byCat).sort().map(c => `<option value="${c}">${c}</option>`).join('');
+      fPer.innerHTML = '<option value="ALL">Todas datas</option>' + Object.keys(byPer).sort().reverse().map(p => `<option value="${p}">${p}</option>`).join('');
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = document.getElementById('q').value.toLowerCase();
+      const cat = document.getElementById('fCat').value;
+      const per = document.getElementById('fPer').value;
+      const sit = document.getElementById('fSit').value;
+      const rows = allRecords.filter(r =>
+        (cat === 'ALL' || r.category === cat) &&
+        (per === 'ALL' || r.period === per) &&
+        (sit === 'ALL' || r.situation === sit) &&
+        (!q || (r.filename + ' ' + r.summary + ' ' + r.signals.join(' ')).toLowerCase().includes(q))
+      );
+      document.getElementById('tbody').innerHTML = rows.map(r =>
+        `<tr><td>${r.reportDate}</td><td><strong>${r.filename}</strong></td><td>${r.category}</td><td><span class="pill p-${r.situation}">${r.situation}</span></td><td>${r.money > 0 ? brl(r.money) : '-'}</td><td>${r.summary}</td></tr>`
+      ).join('');
+    }
+
+    async function handleFileList(files) {
+      const analyzed = [];
+      for (const file of files) {
+        if (file.name.startsWith('.')) continue;
+        const dot = file.name.lastIndexOf('.');
+        const ext = dot >= 0 ? file.name.slice(dot).toLowerCase() : '';
+        let text = '';
+        if (TEXT_EXTS.has(ext) && file.size < 2_000_000) {
+          try { text = await file.text(); } catch { text = ''; }
+        }
+        analyzed.push(analyzeItem(file.name, text, file.lastModified));
+      }
+      if (analyzed.length) renderAll(analyzed);
+    }
+
+    async function readEntryRecursive(entry, out) {
+      if (entry.isFile) {
+        await new Promise(resolve => entry.file(f => { out.push(f); resolve(); }, () => resolve()));
+      } else if (entry.isDirectory) {
+        const reader = entry.createReader();
+        const entries = await new Promise(resolve => reader.readEntries(resolve, () => resolve([])));
+        for (const child of entries) await readEntryRecursive(child, out);
+      }
+    }
+
+    const dz = document.getElementById('dropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', async e => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      const collected = [];
+      const items = e.dataTransfer.items;
+      if (items && items.length && items[0].webkitGetAsEntry) {
+        for (const item of items) {
+          const entry = item.webkitGetAsEntry();
+          if (entry) await readEntryRecursive(entry, collected);
+        }
+      } else {
+        for (const f of e.dataTransfer.files) collected.push(f);
+      }
+      await handleFileList(collected);
+    });
+
+    document.getElementById('folderInput').addEventListener('change', e => handleFileList(e.target.files));
+    document.getElementById('filesInput').addEventListener('change', e => handleFileList(e.target.files));
+    document.getElementById('loadSampleBtn').addEventListener('click', () => {
+      renderAll(SAMPLE_DOCS.map(d => analyzeItem(d.name, d.content, Date.now())));
+    });
+    ['q','fCat','fPer','fSit'].forEach(id => document.getElementById(id).addEventListener('input', renderTable));
+
+    function downloadFile(name, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('dlMdBtn').onclick = () =>
+      downloadFile(`relatorio_situacao_${new Date().toISOString().slice(0,10)}.md`, currentReportMd, 'text/markdown;charset=utf-8');
+
+    document.getElementById('dlHtmlBtn').onclick = () => {
+      const htmlDoc = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório DocPulse</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.6;color:#0f172a}pre{white-space:pre-wrap;background:#f8fafc;padding:24px;border-radius:12px;border:1px solid #e2e8f0}</style></head><body><pre>${currentReportMd.replace(/</g,'&lt;')}</pre></body></html>`;
+      downloadFile(`relatorio_situacao_${new Date().toISOString().slice(0,10)}.html`, htmlDoc, 'text/html;charset=utf-8');
+    };
+    document.getElementById('printBtn').onclick = () => window.print();
+
+    // Auto-load sample folder on first open so visitors see the live dashboard right away
+    renderAll(SAMPLE_DOCS.map(d => analyzeItem(d.name, d.content, Date.now())));
+  </script>
+</body>
+</html>
